@@ -1,0 +1,17 @@
+// Offline support: newest version when online, saved copy when offline or slow.
+const C="routine-app-v3", FILES=["./","cloud.js","inter.woff2","vazirmatn.woff2","manifest.webmanifest","icon-192.png","icon-512.png"];
+self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));
+self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("routine-app-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
+self.addEventListener("fetch",e=>{
+  const q=e.request, u=new URL(q.url);
+  if(q.method!=="GET") return;
+  if(u.origin!==location.origin) return;           // Gemini calls are never touched or stored
+  const key=q.mode==="navigate"?"./":q;
+  e.respondWith((async()=>{
+    const c=await caches.open(C), hit=await c.match(key);
+    const net=fetch(q).then(async r=>{ if(r.ok) await c.put(key,r.clone()); return r; });
+    if(!hit) return net;
+    e.waitUntil(net.catch(()=>{}));
+    return Promise.race([net.catch(()=>hit),new Promise(r=>setTimeout(()=>r(hit),2500))]);
+  })());
+});
