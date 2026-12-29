@@ -73,10 +73,10 @@ main{padding:4px 16px calc(var(--sb) + 110px);max-width:560px;margin-inline:auto
 
 /* ============ NAV ============ */
 .nav{position:fixed;z-index:30;inset-inline:12px;bottom:calc(var(--sb) + 12px);max-width:536px;margin-inline:auto;
-  display:grid;grid-template-columns:repeat(5,1fr);padding:6px;border-radius:24px;
+  display:flex;padding:6px;border-radius:24px;
   background:var(--nav);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4);
   border:1px solid var(--line-2);box-shadow:var(--shadow)}
-.nav button{min-height:54px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
+.nav button{flex:1 0 64px;min-height:54px;border-radius:18px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;
   color:var(--ink-3);font-size:11px;font-weight:600;transition:transform .12s ease,color .2s,background .2s}
 .nav button svg{width:22px;height:22px}
 .nav button[aria-current="page"]{color:var(--gold);background:color-mix(in srgb,var(--gold) 12%,transparent)}
@@ -332,6 +332,68 @@ body.sheet-open .toast{bottom:auto;top:calc(var(--st) + 12px)}
 .btn.danger{background:transparent;color:var(--red);border:1px solid color-mix(in srgb,var(--red) 40%,transparent)}
 .btn.danger.armed{background:var(--red);color:#fff}
 
+/* new sections */
+.card>.fitem:first-child{border-top:0}
+[dir="rtl"] .fitem [dir="auto"]{text-align:right}
+.nav{overflow-x:auto;scrollbar-width:none}
+.nav::-webkit-scrollbar{display:none}
+.nav button span{white-space:nowrap}
+.sw{width:50px;height:30px;border-radius:99px;background:var(--line-2);position:relative;flex:none;transition:background .15s}
+.sw::after{content:"";position:absolute;inset:-7px 0}
+.sw i{position:absolute;top:3px;inset-inline-start:3px;width:24px;height:24px;border-radius:50%;background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.35);transition:inset-inline-start .15s}
+.sw[aria-checked="true"]{background:var(--green)}
+.sw[aria-checked="true"] i{inset-inline-start:23px}
+.sw:disabled{opacity:.45}
+.sic{width:26px;height:26px;flex:none;color:var(--gold)}
+.accs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.accs button{min-height:44px;border-radius:14px;background:var(--surface-2);border:2px solid transparent;font-size:13px;font-weight:600;display:flex;align-items:center;justify-content:center;gap:8px}
+.accs button[aria-pressed="true"]{border-color:var(--gold)}
+.accs i{width:18px;height:18px;border-radius:50%;flex:none}
+.tck{width:44px;height:44px;flex:none;display:grid;place-items:center;position:relative;color:#fff}
+.tck::before{content:"";position:absolute;inset:9px;border-radius:50%;border:2px solid var(--ink-3)}
+.tck.pr::before{border-color:var(--red)}
+.tck.on::before{background:var(--green);border-color:var(--green)}
+.tck svg{width:15px;height:15px;position:relative}
+.mic{width:44px;height:44px;border-radius:50%;flex:none;display:grid;place-items:center;color:var(--gold);background:color-mix(in srgb,var(--gold) 15%,var(--surface))}
+.mic svg{width:21px;height:21px}
+.vw{position:relative}
+.vw .ta{padding-inline-end:58px}
+.vw .mic{position:absolute;inset-inline-end:7px;bottom:12px}
+#voice{display:none}
+#voice.on{position:fixed;z-index:70;inset-inline:12px;bottom:calc(var(--sb) + 88px);max-width:536px;margin-inline:auto;display:flex;align-items:center;gap:10px;padding:10px 14px;border-radius:20px;background:var(--surface);border:1px solid var(--gold);box-shadow:var(--shadow)}
+#voice .lv{width:13px;height:13px;border-radius:50%;background:var(--red);flex:none;margin:0 4px;transition:transform .1s}
+.hs{display:flex;gap:8px;overflow-x:auto;margin:0 -16px 12px;padding:0 16px;scrollbar-width:none}
+.hs::-webkit-scrollbar{display:none}
+.hs .chip{white-space:nowrap;flex:none}
+.ned{min-height:52dvh;outline:none;font-size:17px;line-height:1.65;padding:4px 4px 76px;overflow-wrap:anywhere}
+.ned:empty::before{content:attr(data-ph);color:var(--ink-3)}
+.ned h2{font-size:22px;font-weight:800;margin:6px 0;line-height:1.35}
+.ned ul,.ned ol{margin:4px 0;padding-inline-start:26px}
+.ned ul.chk{padding:0;list-style:none}
+.ned ul.chk>li{position:relative;padding-inline-start:34px;min-height:30px}
+.ned ul.chk>li::before{content:"";position:absolute;inset-inline-start:2px;top:4px;width:18px;height:18px;border-radius:50%;border:2px solid var(--ink-3)}
+.ned ul.chk>li.on{color:var(--ink-3);text-decoration:line-through}
+.ned ul.chk>li.on::before{background:var(--gold);border-color:var(--gold)}
+.ntb{position:sticky;bottom:calc(var(--sb) + 92px);display:flex;justify-content:space-between;gap:4px;padding:5px 8px;border-radius:18px;background:var(--surface);border:1px solid var(--line-2);box-shadow:var(--shadow)}
+.ntb button{width:44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:18px}
+.ntb button:not(.mic) svg{width:21px;height:21px}
+.mgr{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:8px}
+.mt{position:relative;border-radius:14px;background:color-mix(in srgb,var(--red) 16%,var(--surface));border:1px solid color-mix(in srgb,var(--red) 60%,transparent)}
+.mt.on{background:color-mix(in srgb,var(--green) 20%,var(--surface));border-color:var(--green)}
+.mt.ed{background:var(--surface-2);border:1px dashed var(--line-2)}
+.mt>button:first-child{width:100%;height:100%;min-height:78px;padding:8px 5px;display:flex;flex-direction:column;align-items:center;justify-content:space-between;gap:6px;font-size:12.5px;font-weight:600;line-height:1.35;text-align:center}
+.mt em{font-style:normal;min-width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-size:13px;color:var(--ink-2);background:color-mix(in srgb,var(--ink) 8%,transparent)}
+.mt.on em{background:var(--green);color:#fff}
+.mt em svg{width:14px;height:14px}
+.mt.ed>button:only-child>svg{width:22px;height:22px;margin:auto}
+.mq{position:absolute;inset-inline-start:0;bottom:0;width:40px;height:40px;font-weight:800;color:var(--ink)}
+.mwk{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-top:14px}
+.mwk button{display:flex;flex-direction:column;align-items:center;gap:4px;font-size:11px;font-weight:700;color:var(--ink-2);padding:6px 0;border-radius:12px}
+.mwk button[aria-pressed="true"]{background:var(--surface-2);color:var(--ink)}
+.mb{width:12px;height:38px;border-radius:6px;background:var(--line-2);position:relative;overflow:hidden}
+.mb i{position:absolute;inset-inline:0;bottom:0}
+select.restsel{min-height:44px;border-radius:10px;background:var(--surface-2);border:1px solid var(--line);padding:0 8px;max-width:100%}
+
 /* RTL + Arabic rules */
 [dir="rtl"] .flip{transform:scaleX(-1)}
 :root:not([lang="ar"]) .ls{letter-spacing:.06em}
@@ -342,8 +404,7 @@ body.sheet-open .toast{bottom:auto;top:calc(var(--st) + 12px)}
 <body>
 <header class="hdr">
   <div class="hdr-t"><h1 id="hTitle"></h1><div class="sub" id="hSub"></div></div>
-  <button class="icon-btn" id="langBtn" aria-label="Language"></button>
-  <button class="icon-btn" id="themeBtn" aria-label="Theme"></button>
+  <button class="icon-btn" id="setBtn" data-act="openSet"></button>
 </header>
 <div id="syncBar" role="status"></div>
 <main id="app"></main>
@@ -358,7 +419,7 @@ body.sheet-open .toast{bottom:auto;top:calc(var(--st) + 12px)}
    1) CONSTANTS  (declared first so every function can use them)
    ========================================================= */
 const KEY = "routine-v1";
-const TABS = ["today","gym","food","money","stats"];
+const TABS = ["today","mhs","todo","study","notes","gym","food","money","stats"];
 const PALETTE = ["#F5C400","#FF5A5F","#12B886","#FF9F1A","#16C6E0","#B65CFF","#4C9BFF","#F06292"];
 const ICONS = {
   today:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>',
@@ -606,7 +667,7 @@ T.en.syncWhyPage="sign in with Google to sync"; T.ar.syncWhyPage="سجّل دخ�
 T.en.syncWhyAcct="couldn't sign in to the cloud"; T.ar.syncWhyAcct="معرفناش نسجّل دخول للسحابة";
 T.en.syncOn="Sync is on and follows your Google account"; T.ar.syncOn="المزامنة شغالة مع حساب جوجل بتاعك";
 T.en.syncNoWrite="the cloud refused access. Sign in again"; T.ar.syncNoWrite="السحابة رفضت الدخول. سجّل دخول تاني";
-T.en.aiNonePage="Add your free Gemini key first: Stats \u2192 AI key."; T.ar.aiNonePage="ضيف مفتاح Gemini المجاني الأول: الإحصائيات ← مفتاح الـ AI.";
+T.en.aiNonePage="Add your free Gemini key first: Settings \u2192 AI key."; T.ar.aiNonePage="ضيف مفتاح Gemini المجاني الأول: الإعدادات ← مفتاح الـ AI.";
 T.en.imgNoSupport="This model can't read images."; T.ar.imgNoSupport="الموديل ده مش بيقرا صور.";
 const HABIT_ICONS = ["🏋️","💧","📚","🗣️","🌙","🏃","🧘","🍎","📖","✍️","🕌","🎯","☀️","🦷",
 "💪","🚶","🚴","🏊","⚽","🥊","🤸","😴","🛏️","⏰","🚿","🧴","💊","🥗","🥛","🍳","☕","🚭","📵","🧠","🩺","🔬","🎓","📝","💻","🇩🇪","🤲","📿","🙏","❤️","👨‍👩‍👧","📞","🧹","🧺","🌱","💰","🎨","🎵","📷","✅","🔥","⭐"];
@@ -705,6 +766,7 @@ function ensure(s){
     days:Array.isArray(h.days)&&h.days.length?h.days.filter(d=>d>=0&&d<=6):ALL_DAYS.slice(),
     created:/^\d{4}-\d\d-\d\d$/.test(h.created||"")?h.created:ymd(todayD())
   }));
+  ensureNew(s);
   s.v=1;
   return s;
 }
@@ -807,7 +869,7 @@ function habitScore(){
 function toggleDay(h,k){ const was=isDone(h,k); setVal(h,k,was?0:(h.type!=="num"?1:h.open?(h.step||1):h.goal)); return !was; }
 function hasData(){
   return Object.values(S.logs).some(l=>l && Object.keys(l).length) || S.workouts.length || S.money.tx.length
-      || Object.keys(S.food.days).length || Object.values(S.journal).some(j=>j && j.length);
+      || Object.keys(S.food.days).length || Object.values(S.journal).some(j=>j && j.length) || newData();
 }
 function needBackup(){
   const now=Date.now(), wk=7*864e5;
@@ -843,13 +905,13 @@ function applyTheme(){
   const light = S.theme==="light" || (S.theme==="auto" && mq && mq.matches);
   document.documentElement.dataset.theme = light ? "light" : "dark";
   const meta=$('meta[name="theme-color"]'); if(meta) meta.content = light ? "#F4F1EA" : "#0A0C10";
-  const b=$("#themeBtn");
-  b.innerHTML = ICONS[S.theme==="auto"?"auto":S.theme==="dark"?"moon":"sun"];
-  b.setAttribute("aria-label", t(S.theme==="auto"?"themeAuto":S.theme==="dark"?"themeDark":"themeLight"));
+  const st=document.documentElement.style, a=ACCENTS.find(x=>x[0]===S.accent), set=(o,on)=>{ for(const k in o) on?st.setProperty(k,o[k]):st.removeProperty(k); };
+  set({"--gold":a[light?4:3],"--gold-ink":light?"#FFFFFF":"#101114","--chart":a[light?4:3]},a[0]!=="gold");
+  const blk=!light&&S.black; set({"--bg":"#000000","--surface":"#0E0F12","--surface-2":"#1A1C21","--nav":"rgba(16,17,20,.82)"},blk); if(blk&&meta) meta.content="#000000";
 }
 function applyLang(){
   const h=document.documentElement; h.lang=S.lang; h.dir = S.lang==="ar" ? "rtl" : "ltr";
-  $("#langBtn").textContent=t("lang");
+  const g=$("#setBtn"); g.innerHTML=ICONS.settings; g.setAttribute("aria-label",t("settings"));
 }
 
 /* =========================================================
@@ -908,7 +970,7 @@ function habitBtn(h,key){
   }
   const minus = v>0 ? `<button class="hbtn minus" data-act="dec" data-id="${h.id}" aria-label="− ${nm}">${SVG_MINUS}</button>` : "";
   const main = done && !h.open
-    ? `<button class="hbtn done" style="--c:${h.color}" data-act="inc" data-id="${h.id}" aria-label="${nm}">${SVG_CHECK}</button>`
+    ? `<button class="hbtn done" style="--c:${h.color}" data-act="inc" data-id="${h.id}" aria-label="+ ${nm}">${SVG_PLUS}</button>`
     : `<button class="hbtn ring" style="--c:${h.color}" data-act="inc" data-id="${h.id}" aria-label="+ ${nm}">${ringSvg(v/h.goal,h.color,46,3.5,"color-mix(in srgb,"+h.color+" 22%,transparent)")}<span class="in">${SVG_PLUS}</span></button>`;
   return minus+main;
 }
@@ -923,7 +985,7 @@ function weekDots(h){
 function habitCard(h,key,d){
   const st=streaks(h), sched=isSched(h,d);
   let meta=`${t("streak")}: <span class="tnum">${plural(st.cur)}</span>`;
-  if(h.type==="num") meta=`<span class="tnum">${num(hVal(h,key))}${h.open?"":"/"+num(h.goal)} ${esc(h.unit||"")}</span> · `+meta;
+  if(h.type==="num") meta=`<span class="tnum">${num(hVal(h,key))}${h.open?"":"/"+num(h.goal)} ${esc(h.unit||"")}${!h.open&&isDone(h,key)?` <b style="color:var(--green)">✓${hVal(h,key)>h.goal?" +"+num(hVal(h,key)-h.goal):""}</b>`:""}</span> · `+meta;
   if(!sched) meta+=` · ${t("notSched")}`;
   return `<div class="card hcard">
     <div class="hc">
@@ -1039,17 +1101,18 @@ function rToday(){
       <p class="muted">${num(done.length)}/${num(sched.length)} ${L("habits done","عادات خلصت")}${sc===null?"":` · ★ ${num(sc+"%")}`}</p>
       ${DAY!==0?`<button class="link" data-act="pickDay" data-off="0">${t("backToday")}</button>`:""}</div>
   </div>
-  <div class="stats3">
-    ${tile("food","🍽️",num(Math.round(tot.kcal)),`/ ${num(tg.kcal)} ${t("kcal")}`)}
-    ${tile("food","🥩",num(Math.round(tot.p)),`/ ${num(tg.protein)} ${t("g")} ${t("protein")}`)}
-    ${tile("gym","🏋️",trained?"✓":"—",trained?L("Trained","اتمرنت"):L("No workout yet","لسه متمرنتش"))}
-  </div>
+  ${secOn("food")||secOn("gym")?`<div class="stats3" style="grid-template-columns:repeat(${secOn("food")?secOn("gym")?3:2:1},minmax(0,1fr))">
+    ${!secOn("food")?"":tile("food","🍽️",num(Math.round(tot.kcal)),`/ ${num(tg.kcal)} ${t("kcal")}`)}
+    ${!secOn("food")?"":tile("food","🥩",num(Math.round(tot.p)),`/ ${num(tg.protein)} ${t("g")} ${t("protein")}`)}
+    ${!secOn("gym")?"":tile("gym","🏋️",trained?"✓":"—",trained?L("Trained","اتمرنت"):L("No workout yet","لسه متمرنتش"))}
+  </div>`:""}
+  ${todayExtras()}
   <div class="bar"><span class="spacer"></span>
     <button class="icon-btn" data-act="view" aria-label="${t(S.view==="grid"?"listView":"gridView")}">${S.view==="grid"?SVG_LIST:SVG_GRID}</button>
     <button class="icon-btn" data-act="newHabit" aria-label="${t("newHabit")}">${SVG_PLUS}</button></div>
   ${!S.habits.length?`<div class="card empty"><h2>${t("noHabits")}</h2><p class="muted">${t("noHabitsTxt")}</p></div>`
     :sec(L("To do","لسه"),todo)+sec(L("Done","خلصت"),done)+sec(L("Other days","أيام تانية"),S.habits.filter(h=>!isSched(h,d)))}
-  ${profileCard()}
+  ${secOn("food")||secOn("gym")?profileCard():""}
   ${backupCard()}`;
 }
 
@@ -1224,7 +1287,7 @@ function wkStats(w){
 function arm(key){
   if(ARM===key){ ARM=null; clearTimeout(armTimer); return true; }
   ARM=key; clearTimeout(armTimer);
-  armTimer=setTimeout(()=>{ ARM=null; const ae=document.activeElement; if(RT_EDIT) renderRoutineSheet(); else if(!ae || !/INPUT|TEXTAREA|SELECT/.test(ae.tagName)) render(); },3500);
+  armTimer=setTimeout(()=>{ ARM=null; const ae=document.activeElement; if(RT_EDIT) renderRoutineSheet(); else if(!typing() && !$("#sheet").innerHTML) render(); },3500);
   return false;
 }
 
@@ -1435,13 +1498,13 @@ async function getSample(){
 }
 function keyCard(){
   const k=getKey();
-  return `<div class="card" id="keyCard"><h2>✨ ${L("AI key","مفتاح الـ AI")}</h2><p class="muted" style="margin:6px 0 12px">${k?L("Gemini key saved on this phone","مفتاح Gemini محفوظ على الموبايل ده")+" (…"+esc(k.slice(-4))+")":L("Add a free Gemini key to turn on the coach, food and money AI.","ضيف مفتاح Gemini مجاني عشان تشغّل المدرب وتحليل الأكل والفلوس.")}</p>
+  return `<div class="card" id="keyCard"><h2>✨ ${L("AI key","مفتاح الـ AI")}</h2><p class="muted" style="margin:6px 0 12px">${k?L("Gemini key saved on this phone","مفتاح Gemini محفوظ على الموبايل ده")+" (…"+esc(k.slice(-4))+")":L("Add a free Gemini key to turn on the coach, food and money AI, and accurate voice typing.","ضيف مفتاح Gemini مجاني عشان تشغّل المدرب وتحليل الأكل والفلوس والكتابة بالصوت.")}</p>
     <button class="btn ${k?"ghost":""}" data-act="keyOpen">${k?t("edit"):L("Add key","ضيف المفتاح")}</button></div>`;
 }
 function openKey(){
   openSheet(`<h3>✨ ${L("Gemini key","مفتاح Gemini")}</h3>
     <p class="muted" style="margin-bottom:12px">${L("Create a free key at","اعمل مفتاح مجاني من")} <a href="https://aistudio.google.com/apikey" target="_blank" rel="noopener noreferrer" style="color:var(--gold);font-weight:700">Google AI Studio</a> ${L("and paste it here. It stays on this phone and is not included in backups.","والصقه هنا. بيفضل على الموبايل ده ومش بينزل في النسخ الاحتياطية.")}</p>
-    <p class="muted" style="margin-bottom:12px">⚠️ ${L("On the free plan, Google may use what you send, including photos and spending, to improve its products, and people may review it. Don't send bank documents or anything private.","في الخطة المجانية جوجل ممكن تستخدم اللي بتبعته، زي الصور والمصاريف، في تحسين منتجاتها، وممكن ناس تراجعه. متبعتش ورق بنكي أو أي حاجة خاصة.")}</p>
+    <p class="muted" style="margin-bottom:12px">⚠️ ${L("On the free plan, Google may use what you send, including photos, voice and spending, to improve its products, and people may review it. Don't send bank documents or anything private.","في الخطة المجانية جوجل ممكن تستخدم اللي بتبعته، زي الصور والصوت والمصاريف، في تحسين منتجاتها، وممكن ناس تراجعه. متبعتش ورق بنكي أو أي حاجة خاصة.")}</p>
     <div class="fld"><label for="gk">${L("Key","المفتاح")}</label><input id="gk" class="inp" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" dir="ltr"></div>
     <div class="err-txt" id="gkErr" role="alert"></div>
     <button class="btn wide" id="gkBtn" data-act="keySave" style="margin-top:12px">${L("Check and save","جرّب واحفظ")}</button>
@@ -1459,7 +1522,7 @@ function aiNoneMsg(){ return t(AI_WHY==="page"?"aiNonePage":"aiNoneView"); }
 function aiErrMsg(e){
   const c=e&&e.code;
   if(c==="not_granted"||c==="sampling_disabled"||c==="not_declared"||c==="capability_disabled"||c==="capability_removed") return t("aiDenied");
-  if(c==="bad_key") return L("Google rejected this key. Check it in Stats → AI key.","جوجل رفض المفتاح. راجعه من الإحصائيات ← مفتاح الـ AI.");
+  if(c==="bad_key") return L("Google rejected this key. Check it in Settings → AI key.","جوجل رفض المفتاح. راجعه من الإعدادات ← مفتاح الـ AI.");
   if(c==="offline") return L("No internet connection. Everything except AI still works.","مفيش نت. كل حاجة شغالة ما عدا الـ AI.");
   if(c==="timeout"||c==="busy") return L("Gemini is busy or slow right now. Try again in a minute.","Gemini زحمة أو بطيء دلوقتي. جرّب كمان دقيقة.");
   if(c==="rate_limited") return L("You reached the free Gemini limit for now. Try again later.","وصلت لحد Gemini المجاني دلوقتي. جرّب بعدين.");
@@ -1594,7 +1657,7 @@ function renderCoach(){
       <div class="fld"><span class="lbl">${t("lenQ")}</span>${grp("len",[30,45,60,90].map(d=>[d,num(d)]))}</div>
       <div class="fld"><span class="lbl">${t("lvlQ")}</span>${grp("lvl",Object.entries(C_LVLS).map(([v,k])=>[v,t(k)]))}</div>
       <div class="fld"><span class="lbl">${t("eqQ")}</span>${grp("eq",Object.entries(C_EQ).map(([v,k])=>[v,t(k)]))}</div>
-      <div class="fld"><label for="cTxt">${t("extraQ")}</label><textarea id="cTxt" class="ta" maxlength="400" placeholder="${t("extraPh")}">${esc(p.txt)}</textarea></div>
+      <div class="fld"><label for="cTxt">${t("extraQ")}</label><div class="vw"><textarea id="cTxt" class="ta" maxlength="400" placeholder="${t("extraPh")}">${esc(p.txt)}</textarea>${micFor("cTxt")}</div></div>
       ${c.err?`<div class="err-txt" role="alert" style="margin-bottom:10px">${esc(c.err)}</div>`:""}
       <button class="btn wide" data-act="cRun">🧠 ${t("design")}</button>`;
   }
@@ -1698,7 +1761,7 @@ function renderRoutineSheet(){
       <span class="lbl">🧠 ${t("askCoach")}</span>
       ${r.note?`<p class="muted" style="margin-bottom:10px;white-space:pre-wrap">💡 ${esc(r.note)}</p>`:""}
       ${r.busy?`<div class="row" style="flex-wrap:nowrap"><span class="muted pulse" style="flex:1">${t("thinking")}</span><button class="btn ghost" data-act="rtStop">${t("stop")}</button></div>`
-      :`<div class="jr"><textarea id="rtAsk" maxlength="400" placeholder="${t("askPh")}">${esc(r.ask||"")}</textarea><button class="btn" data-act="rtAsk">${t("askBtn")}</button></div>`}
+      :`<div class="jr"><textarea id="rtAsk" maxlength="400" placeholder="${t("askPh")}">${esc(r.ask||"")}</textarea>${micFor("rtAsk")}<button class="btn" data-act="rtAsk">${t("askBtn")}</button></div>`}
       ${r.err?`<div class="err-txt" role="alert">${esc(r.err)}</div>`:""}
     </div>
     <div class="row" style="margin-top:16px;flex-wrap:nowrap">
@@ -1757,7 +1820,7 @@ function rFood(){
   </div>
   <div class="card remind">
     <h2>✨ ${t("aiFood")}</h2>
-    <textarea id="faiTxt" class="ta" style="margin-top:8px;min-height:72px" maxlength="600" placeholder="${t("aiFoodPh")}" ${ai.busy?"disabled":""}>${esc(ai.txt||"")}</textarea>
+    <div class="vw"><textarea id="faiTxt" class="ta" style="margin-top:8px;min-height:72px" maxlength="600" placeholder="${t("aiFoodPh")}" ${ai.busy?"disabled":""}>${esc(ai.txt||"")}</textarea>${micFor("faiTxt",ai.busy?"disabled":"")}</div>
     ${ai.err?`<div class="err-txt" role="alert">${esc(ai.err)}</div>`:""}
     ${aiBody}
   </div>
@@ -1852,14 +1915,15 @@ function monthSummary(){
   for(const x of list){ if(x.type==="out"){ spent+=x.amt; byCat[x.cat]=(byCat[x.cat]||0)+x.amt; } else income+=x.amt; }
   const limits=S.money.cats.reduce((a,c)=>a+(c.limit||0),0);
   const budget = limits>0 ? limits : income;
-  const left=budget-spent, dim=new Date(md.getFullYear(),md.getMonth()+1,0).getDate();
+  const cur=MOFF===0, due=cur?recDue():0, from=cur?leftFrom():"bud", acc=accTotal(), budLeft=budget-spent-(budget>0?due:0);
+  const left=from==="acc"?acc-due:budLeft, dim=new Date(md.getFullYear(),md.getMonth()+1,0).getDate();
   let safe=null, pace=false;
   if(MOFF===0){
     const day=todayD().getDate(), daysLeft=dim-day+1;
-    safe=Math.max(0,left)/daysLeft;
-    pace = budget>0 && spent>0 && (spent/day)*dim > budget && left>0;
+    safe=Math.max(0,from==="acc"&&limits>0?Math.min(left,budLeft):left)/daysLeft;
+    pace = budget>0 && spent>0 && (spent/day)*dim > budget && budget-spent>0;
   }
-  return {md,mk,list,spent,income,budget,left,safe,pace,byCat,limits};
+  return {md,mk,list,spent,income,budget,left,safe,pace,byCat,limits,due,from,acc};
 }
 // money amounts: "7,000" "7k" "2.5k" "٧ آلاف" "7 ألف" "250 egp" "١٥٠ جنيه"
 function parseAmt(v){
@@ -1989,7 +2053,7 @@ function rMoney(){
   const txs=m.list.slice().sort((a,b)=>b.date.localeCompare(a.date)||b.ts-a.ts);
   const txHtml=txs.length?txs.map(x=>{ const c=catById(x.cat);
     return `<div class="fitem"><span class="hic" style="width:40px;height:40px;font-size:19px;background:${x.type==="in"?"color-mix(in srgb,var(--green) 16%,transparent)":"var(--surface-2)"}">${x.type==="in"?"💰":(c?c.icon:"📦")}</span>
-      <div class="nb"><b>${esc(x.note|| (x.type==="in"?t("income"):catName(c)))}</b><small>${fmtDate(parseYmd(x.date))}${x.type==="out"?" · "+esc(catName(c)):""}${x.src==="scan"?" · 📷":x.src==="ai"?" · ✨":""}</small><select class="restsel" data-txacc="${x.id}" aria-label="${L("Account","الحساب")}"><option value="">—</option>${accOpts(x.acc)}</select></div>
+      <div class="nb"><b>${esc(x.note|| (x.type==="in"?t("income"):catName(c)))}</b><small>${fmtDate(parseYmd(x.date))}${x.type==="out"?" · "+esc(catName(c)):""}${x.src==="scan"?" · 📷":x.src==="ai"?" · ✨":x.src==="rec"?" · 🔁":""}</small><select class="restsel" data-txacc="${x.id}" aria-label="${L("Account","الحساب")}"><option value="">—</option>${accOpts(x.acc)}</select></div>
       <b class="tnum" style="color:${x.type==="in"?"var(--green)":"var(--ink)"};white-space:nowrap" >${fmtMoney(x.type==="in"?x.amt:-x.amt,true)}</b>
       <button class="xbtn" data-act="mTxDel" data-x="${x.id}" aria-label="${t("remove")}">${SVG_X}</button></div>`; }).join("")
     : `<p class="muted">${t("noTx")}</p>`;
@@ -2018,8 +2082,10 @@ function rMoney(){
   <div class="card" style="background:linear-gradient(160deg,color-mix(in srgb,var(--gold) 16%,var(--surface)),var(--surface))">
     <div class="muted" style="font-weight:600">${t("leftMonth")}</div>
     <div class="big" style="margin:6px 0 2px;color:${m.left<0?"var(--red)":"var(--ink)"}" >${fmtMoney(m.left)}</div>
+    ${MOFF===0?`<p class="muted tnum" style="font-size:13px;margin:4px 0 10px">${m.from==="acc"?`👛 ${L("In your accounts","في حساباتك")} ${fmtMoney(m.acc)}`:`📊 ${L("Budget left","باقي الميزانية")} ${fmtMoney(m.budget-m.spent)}`}${m.due&&(m.from==="acc"||m.budget>0)?` − 🔁 ${L("fixed expenses still due","مصاريف ثابتة لسه جاية")} ${fmtMoney(m.due)}`:""}</p>
+      <div class="row" style="gap:6px;margin-bottom:6px"><button class="chip" style="font-size:13px" data-act="leftFrom" data-v="acc" aria-pressed="${m.from==="acc"}">${L("From accounts","من الحسابات")}</button><button class="chip" style="font-size:13px" data-act="leftFrom" data-v="bud" aria-pressed="${m.from==="bud"}">${L("From budget","من الميزانية")}</button></div>`:""}
     ${m.budget>0?`<div class="pbar ${m.spent>m.budget?"over":""}" style="margin:10px 0 14px"><i style="width:${Math.min(100,m.spent/m.budget*100)}%"></i></div>`
-      :`<p class="muted" style="font-size:13px;margin:6px 0 12px">${t("noBudget")}</p>`}
+      :m.from==="acc"?`<div style="height:8px"></div>`:`<p class="muted" style="font-size:13px;margin:6px 0 12px">${t("noBudget")}</p>`}
     <div class="stats3" style="margin:0">
       <div class="stat" style="padding:10px 6px"><b style="font-size:16px" >${fmtMoney(m.budget)}</b><span>${t(m.limits>0?"budget":"budgetIncome")}</span></div>
       <div class="stat" style="padding:10px 6px"><b style="font-size:16px" >${fmtMoney(m.spent)}</b><span>${t("spent")}</span></div>
@@ -2027,15 +2093,16 @@ function rMoney(){
     </div>
     ${m.income>0?`<p class="muted" style="font-size:13px;margin-top:10px">💰 ${t("income")}: <b style="color:var(--green)" >${fmtMoney(m.income)}</b></p>`:""}
     ${m.pace?`<div class="err-txt" style="margin-top:10px">⚠️ ${t("paceWarn")}</div>`:""}
-    ${m.left<0?`<div class="err-txt" style="margin-top:10px">⚠️ ${t("overAll")}</div>`:""}
+    ${m.left<0?`<div class="err-txt" style="margin-top:10px">⚠️ ${m.from==="acc"?L("Your fixed expenses are more than what's in your accounts.","المصاريف الثابتة أكتر من اللي في حساباتك."):t("overAll")}</div>`:""}
   </div>
   <div class="card remind">
     <h2>✨ ${t("aiMoney")}</h2>
-    <textarea id="maiTxt" class="ta" style="margin-top:8px;min-height:64px" maxlength="500" placeholder="${t("aiMoneyPh")}" ${ai.busy?"disabled":""}>${esc(ai.txt||"")}</textarea>
+    <div class="vw"><textarea id="maiTxt" class="ta" style="margin-top:8px;min-height:64px" maxlength="500" placeholder="${t("aiMoneyPh")}" ${ai.busy?"disabled":""}>${esc(ai.txt||"")}</textarea>${micFor("maiTxt",ai.busy?"disabled":"")}</div>
     ${ai.err?`<div class="err-txt" role="alert">${esc(ai.err)}</div>`:""}
     ${aiBody}
   </div>
   ${scanCard()}
+  ${MOFF===0?recCard():""}
   <button class="btn ghost wide" style="margin-bottom:14px" data-act="mTxNew">+ ${t("addTx")}</button>
   <div class="card">
     <div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0">${t("categories")}</h2><button class="link" data-act="mCatNew">+ ${t("addBtn")}</button></div>
@@ -2061,6 +2128,7 @@ function txPreview(items,pfx){
       ${x.type==="out"?`<select class="inp" style="flex:1.4;min-height:44px;padding:0 8px" data-in="pv" data-p="${pfx}" data-f="cat" data-i="${i}">${catOpts(x.cat)}</select>`:""}
     </div>
     <div class="hx-set" style="margin-top:4px">${fmtDate(parseYmd(x.date))}${x.dup?` · <b style="color:var(--red)">${t("dupWarn")}</b>`:""}</div></div>`).join("")}
+    <div class="fld" style="margin-top:10px;margin-bottom:0"><label for="${pfx}Acc">${L("Account","الحساب")}</label><select id="${pfx}Acc" class="inp" data-pvacc="${pfx}">${accOpts((pvState(pfx)||{}).acc||S.money.lastAcc)}</select></div>
     <div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="btn ghost" style="flex:1" data-act="pvClear" data-p="${pfx}">${t("cancel")}</button>
     <button class="btn" style="flex:2" data-act="pvAdd" data-p="${pfx}">${t("addAll")}</button></div></div>`;
 }
@@ -2122,7 +2190,7 @@ function normTxItems(arr,src){
 function commitPreview(p){
   const st=pvState(p); if(!st||!st.items) return;
   const list=[];
-  for(const x of st.items){ const a=parseAmt(x.amt); if(!(a>0)){ toast(t("badAmount"),"err"); return; } list.push({...x,amt:a}); }
+  for(const x of st.items){ const a=parseAmt(x.amt); if(!(a>0)){ toast(t("badAmount"),"err"); return; } list.push({...x,amt:a,acc:accounts().some(y=>y.id===st.acc)?st.acc:undefined}); }
   const [a,sk]=addTxs(list); save();
   if(p==="m") MAI=null; else if(typeof SCAN!=="undefined") SCAN.items=null;
   render(); toast(addedMsg(a,sk), a?"ok":"err");
@@ -2259,10 +2327,6 @@ function rStats(){
     heat+=`<button class="hm s${step} ${i===27?"td":""}" data-act="heatTip" data-k="${ymd(d)}" aria-label="${fmtDate(d)}: ${num(Math.round(f*100)+"%")}"></button>`; }
   // ---- streaks ----
   const st=S.habits.map(h=>({h,...streaks(h)})).sort((a,b)=>b.cur-a.cur||b.best-a.best);
-  // ---- sync / backup ----
-  const sy=SYNC;
-  const syncLine = sy.state==="on" ? `☁️ ${t("syncOn")}${sy.last?" · "+t("lastSync")+" "+fmtTime(sy.last):""}`
-    : sy.state==="checking" ? `⏳ ${t("syncChecking")}` : `📱 ${t("syncLocal")}${sy.why?" — "+t(sy.why):""}`;
   return `
   <div class="card">
     <h2>${t("last7")}</h2>
@@ -2274,7 +2338,7 @@ function rStats(){
     </div>
     <p class="muted" style="font-size:12px;margin-top:8px">${t("foodDaysLogged").replace("{n}",num(fd.length))}</p>
   </div>
-  <div class="card">
+  ${!secOn("gym")?"":`<div class="card">
     <h2>${t("exProgress")}</h2>
     ${exIds.length?`<select class="inp" style="margin:8px 0 6px" data-in="statEx" aria-label="${t("exProgress")}">${exIds.map(id=>`<option value="${id}" ${id===STAT_EX?"selected":""}>${esc(exInfo(id).name)}</option>`).join("")}</select>
       <p class="muted" style="font-size:12px;margin-bottom:6px">${t("e1rmHelp")}</p>
@@ -2282,7 +2346,7 @@ function rStats(){
       <span class="muted" style="font-size:13px">${t("best")}: <b style="color:var(--ink)">${fmtKg(Math.max(...exPts.map(p=>p.y)))} ${t("kg")}</b></span></div>
       ${lineChart("ex",exPts,t("kg"),exInfo(STAT_EX).name)}`
       :`<p class="muted">${t("noExData")}</p>`}
-  </div>
+  </div>`}
   <div class="card">
     <h2>${t("bodyWeight")}</h2>
     <div class="row" style="margin:10px 0;flex-wrap:nowrap"><input id="bwIn" class="inp tnum" style="flex:1" inputmode="decimal" placeholder="${t("weightPh")}" autocomplete="off">
@@ -2304,19 +2368,6 @@ function rStats(){
     ${st.length?st.map(x=>`<div class="fitem"><span class="hic" style="width:38px;height:38px;font-size:18px;background:color-mix(in srgb,${x.h.color} 18%,transparent)">${x.h.icon}</span>
       <div class="nb"><b>${esc(hName(x.h))}</b><small>${t("bestStreak")}: ${plural(x.best)}</small></div><b class="tnum">🔥 ${num(x.cur)}</b></div>`).join("")
       :`<p class="muted">${t("noHabits")}</p>`}
-  </div>
-  ${cloudCard()}
-  ${keyCard()}
-  <div class="card" id="backupCard">
-    <h2>💾 ${t("backupSync")}</h2>
-    <p class="muted" style="margin:6px 0 12px">${syncLine}</p>
-    ${sy.err?`<div class="err-txt" role="alert" style="margin-bottom:10px">${esc(sy.err)}</div>`:""}
-    <div class="row" style="flex-wrap:nowrap"><button class="btn" style="flex:1" data-act="export">⬇️ ${t("exportBtn")}</button>
-      <button class="btn ghost" style="flex:1" data-act="restoreOpen">⬆️ ${t("restoreBtn")}</button></div>
-    <div class="fld" style="margin-top:14px"><span class="lbl">${L("Automatic backup to the Downloads folder","نسخ تلقائي في فولدر التنزيلات")}</span><div class="row">${[["day",L("Daily","كل يوم")],["week",L("Weekly","كل أسبوع")],["off",L("Off","مقفول")]].map(([v,n])=>`<button class="chip" data-act="autoBk" data-v="${v}" aria-pressed="${S.autoBk===v}">${n}</button>`).join("")}</div></div>
-    <p class="muted" style="font-size:12px;margin-top:8px">${t("lastExportLbl")}: ${S.lastExport?fmtDate(new Date(S.lastExport)):t("never")}</p>
-    <details style="margin-top:12px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer">📲 ${t("homeTip")}</summary>
-      <p class="muted" style="font-size:13px;line-height:1.6">${t("homeTipTxt")}</p></details>
   </div>`;
 }
 function openExport(){
@@ -2414,15 +2465,15 @@ async function syncPush(){
     else SYNC.err=t("syncRetry");
   }
   SYNC.busy=false;
-  if(SYNC.dirty) syncDirty();
+  if(SYNC.dirty) document.hidden?syncPush():syncDirty();
   renderSyncBar();
-  if(TAB==="stats" && !$("#sheet").innerHTML) render();
+  if(TAB==="settings" && !$("#sheet").innerHTML) render();
 }
 function syncOff(why){
   SYNC.state="local"; SYNC.why=why; SYNC.ref=null; SYNC.conflict=null; SYNC.stuck=false;
   if(SYNC.unsub){ try{ SYNC.unsub(); }catch(e){} SYNC.unsub=null; }
   setBase(syncBase()); renderSyncBar();
-  if(TAB==="stats") render();
+  if(TAB==="settings") render();
 }
 // replace local data with the cloud copy, without counting it as an edit
 function applyRemote(d){
@@ -2440,7 +2491,7 @@ function renderSyncBar(){
     let o={}; try{ o=JSON.parse(c.json)||{}; }catch(e){}
     const len=x=>Array.isArray(x)?x.length:0;
     const info=(s,when)=>{ const dt=new Date(when);
-      return `${num(len(s.habits))} ${L("habits","عادات")} – ${num(Object.values(s.logs||{}).reduce((n,l)=>n+Object.keys(l||{}).length,0))} ${L("check-ins","تسجيل")} – ${num(len(s.workouts))} ${L("workouts","تمارين")} – ${num(len(s.money&&s.money.tx))} ${L("transactions","معاملات")}<br><small>${L("Last changed","آخر تعديل")}: ${when?fmtDate(dt)+" "+num(pad(dt.getHours())+":"+pad(dt.getMinutes())):t("never")}</small>`; };
+      return `${num(len(s.habits))} ${L("habits","عادات")} – ${num(Object.values(s.logs||{}).reduce((n,l)=>n+Object.keys(l||{}).length,0))} ${L("check-ins","تسجيل")} – ${num(len(s.workouts))} ${L("workouts","تمارين")} – ${num(len(s.money&&s.money.tx))} ${L("transactions","معاملات")} – ${num(len(s.notes))} ${L("notes","نوتس")} – ${num(len(s.todos))} ${L("tasks","مهام")}<br><small>${L("Last changed","آخر تعديل")}: ${when?fmtDate(dt)+" "+num(pad(dt.getHours())+":"+pad(dt.getMinutes())):t("never")}</small>`; };
     el.innerHTML=`<div class="card remind"><h2>⚠️ ${L("Sync paused: two different copies","المزامنة واقفة: فيه نسختين مختلفتين")}</h2>
       <p class="muted">${L("This device and the cloud both changed. Choose which copy to keep. The other one will be replaced.","الجهاز ده والسحابة الاتنين اتغيروا. اختار النسخة اللي تفضل، والتانية هتتبدّل.")}</p>
       <p class="muted" style="margin-top:10px"><b>${L("This device","الجهاز ده")}:</b> ${info(S,S.t)}</p>
@@ -2481,9 +2532,9 @@ function cloudStart(){
     const v=s.data();
     if(SYNC.conflict){ if(v.t!==SYNC.conflict.t){ SYNC.conflict={json:v.json,t:v.t}; renderSyncBar(); } return; }
     if(reconcile(v) && (S.t||0)>syncBase()) syncDirty();
-    else if(!SYNC.conflict){ SYNC.last=Date.now(); SYNC.err=""; if(TAB==="stats" && !$("#sheet").innerHTML) render(); }
+    else if(!SYNC.conflict){ SYNC.last=Date.now(); SYNC.err=""; if(TAB==="settings" && !$("#sheet").innerHTML) render(); }
   }, e=>{ if(e.code==="revoked") syncOff("syncNoWrite"); else SYNC.err=t("syncRetry"); });
-  if(TAB==="stats") render();
+  if(TAB==="settings") render();
 }
 async function cloudIn(){
   if(CBUSY) return; CBUSY=true; CERR="";
@@ -2492,14 +2543,14 @@ async function cloudIn(){
     CERR=/popup-closed|cancelled-popup/.test(c)?"":c==="auth/popup-blocked"?L("The browser blocked the sign-in window. Tap again.","المتصفح منع شباك الدخول. اضغط تاني.")
       :c==="auth/unauthorized-domain"?L("Add this address to Authorized domains in Firebase:","ضيف العنوان ده في Authorized domains في Firebase:")+" "+location.hostname
       :L("Couldn't sign in. Check your internet and try again.","معرفناش نسجّل دخول. راجع النت وجرّب تاني.")+(c?" ("+c+")":""); }
-  CBUSY=false; if(TAB==="stats") render();
+  CBUSY=false; if(TAB==="settings") render();
 }
 async function cloudOut(){
   clearTimeout(SYNC.timer);
   if((S.t||0)>syncBase() && !SYNC.conflict){ try{ await within(syncPush(),8000); }catch(e){} }   // upload the last edits first
   syncOff("syncWhyPage"); CUSER=null;
   try{ await CLOUD.logOut(); }catch(e){}
-  if(TAB==="stats") render(); toast(L("Signed out. Your data is still on this phone.","خرجت. بياناتك لسه على الموبايل ده."));
+  if(TAB==="settings") render(); toast(L("Signed out. Your data is still on this phone.","خرجت. بياناتك لسه على الموبايل ده."));
 }
 function cloudCard(){
   const on=SYNC.state==="on";
@@ -2515,12 +2566,15 @@ window.addEventListener("online",()=>{ if(SYNC.state==="on" && (S.t||0)>syncBase
 
 const RENDER = {today:rToday,gym:rGym,food:rFood,money:rMoney,stats:rStats};
 
+let NAVAT="";   // tab the bottom bar last scrolled to
 function renderNav(){
-  $("#nav").innerHTML = TABS.map(k=>`<button data-tab="${k}" ${k===TAB?'aria-current="page"':""}>${ICONS[k]}<span>${t(k)}</span></button>`).join("");
+  const nv=$("#nav"), sl=nv.scrollLeft; nv.innerHTML = navTabs().map(k=>`<button data-tab="${k}" ${k===TAB?'aria-current="page"':""}>${ICONS[k]}<span>${t(k)}</span></button>`).join("");
+  nv.scrollLeft=sl;
+  if(NAVAT!==TAB){ NAVAT=TAB; const c=nv.querySelector('[aria-current]'); if(c){ const a=c.getBoundingClientRect(), b=nv.getBoundingClientRect(); nv.scrollLeft+=a.left+a.width/2-b.left-b.width/2; } }
 }
 function render(){
   applyLang(); applyTheme();
-  $("#hTitle").textContent=t(TAB);
+  $("#hTitle").textContent=TAB==="mhs"?L("Daily Muhasaba","المحاسبة اليومية"):t(TAB);
   $("#hSub").textContent=fmtDate(todayD());
   try{
     let html=RENDER[TAB](); if(S.lang==="ar") html=html.replace(/ · /g," – ");
@@ -2531,7 +2585,7 @@ function render(){
     console.error(e);
     $("#app").innerHTML=`<div class="card"><p class="muted">⚠️ ${esc(e.message)}</p></div>`;
   }
-  renderNav(); renderSyncBar();
+  renderNav(); renderSyncBar(); voiceFlush();
 }
 
 /* ---------- progression and review (gym phase) ---------- */
@@ -2584,7 +2638,7 @@ const accBal=a=>Math.round((a.start+accMoves(a.id))*100)/100;
 function accountsCard(){
   const list=accounts();
   return `<div class="card"><h2>👛 ${L("Accounts","الحسابات")} · <span class="tnum">${fmtMoney(list.reduce((n,a)=>n+accBal(a),0))}</span></h2>
-    ${list.map(a=>`<button class="fitem" style="width:100%;text-align:start" data-act="acEdit" data-c="${a.id}"><span class="nb"><b>${a.icon} ${esc(accName(a))}</b></span><b class="tnum">${fmtMoney(accBal(a))}</b></button>`).join("")}
+    ${list.map(a=>`<button class="fitem" style="width:100%;text-align:start" data-act="acEdit" data-c="${a.id}"><span class="nb"><b>${a.icon} ${esc(accName(a))}</b>${a.skip?`<small>${L("Not counted in what's left","مش محسوب في الباقي")}</small>`:""}</span><b class="tnum">${fmtMoney(accBal(a))}</b></button>`).join("")}
     <div class="row" style="margin-top:10px;flex-wrap:nowrap"><button class="btn ghost" style="flex:1" data-act="acEdit">+ ${L("Account","حساب")}</button><button class="btn ghost" style="flex:1" data-act="acMove">⇄ ${L("Transfer","تحويل")}</button></div>
     ${(S.money.transfers||[]).slice(-3).reverse().map(x=>{ const n=id=>{const a=list.find(y=>y.id===id); return a?esc(accName(a)):"—";}; return `<div class="fitem"><span class="nb"><small>${n(x.from)} → ${n(x.to)}</small></span><span class="tnum">${fmtMoney(x.amt)}</span><button class="xbtn" data-act="acUndo" data-c="${x.id}" aria-label="${t("remove")}">${SVG_X}</button></div>`; }).join("")}</div>`;
 }
@@ -2594,6 +2648,7 @@ function openAcc(id){
   openSheet(`<h3>${L("Account","الحساب")}</h3>
     <div class="fld"><label for="acN">${t("name")}</label><input id="acN" class="inp" maxlength="24" value="${a?esc(accName(a)):""}"></div>
     <div class="fld"><label for="acB">${L("Balance right now","الرصيد دلوقتي")}</label><input id="acB" class="inp tnum" inputmode="decimal" value="${a?accBal(a):""}"></div>
+    <label class="row" style="min-height:44px;flex-wrap:nowrap;font-size:14px;font-weight:600"><input type="checkbox" id="acIn" style="width:20px;height:20px;flex:none" ${a&&a.skip?"":"checked"}> ${L("Count it in “left this month” (turn off for savings)","يتحسب في «الباقي الشهر ده» (اقفلها لو تحويشة)")}</label>
     <div class="err-txt" id="acErr" role="alert"></div>
     <button class="btn wide" data-act="acSave">${t("save")}</button>
     ${a?`<button class="btn danger wide" style="margin-top:10px" data-act="acDel">${t("remove")}</button>`:""}`,L("Account","الحساب"));
@@ -2603,7 +2658,7 @@ function saveAcc(){
   if(!name||!isFinite(bal)){ $("#acErr").textContent=L("Add a name and a valid balance.","اكتب اسم ورصيد صح."); return; }
   let a=accounts().find(x=>x.id===ACID);
   if(!a){ a={id:uid(),icon:"💳",start:0}; accounts().push(a); }
-  a.name=name; a.start=Math.round((bal-accMoves(a.id))*100)/100; save(); closeForm(); render();
+  a.skip=!$("#acIn").checked; a.name=name; a.start=Math.round((bal-accMoves(a.id))*100)/100; save(); closeForm(); render();
 }
 function openMove(){
   const l=accounts();
@@ -2745,14 +2800,524 @@ coachContext=function(){
 };
 
 /* =========================================================
+   5b) NEW SECTIONS: settings, recurring money, voice, notes, to-do, study
+   ========================================================= */
+Object.assign(T.en,{mhs:"Muhasaba",notes:"Notes",todo:"To-Do",study:"Study",settings:"Settings"});
+Object.assign(T.ar,{mhs:"المحاسبة",notes:"نوتس",todo:"المهام",study:"المذاكرة",settings:"الإعدادات"});
+const svgI=p=>`<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${p}</svg>`;
+Object.assign(ICONS,{
+  mhs:svgI('<path d="M19.5 14.5A8 8 0 1 1 10 4a6.5 6.5 0 0 0 9.5 10.5Z"/><path d="m14.5 6.5 2 2 4-4.5"/>'),
+  notes:svgI('<path d="M6 3h8l5 5v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2Z"/><path d="M14 3v5h5M8 13h7M8 17h5"/>'),
+  todo:svgI('<path d="m4 6 1.5 1.5L8 5M4 13l1.5 1.5L8 12M12 6.5h8M12 13.5h8M5 20h.01M12 20h8"/>'),
+  study:svgI('<path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2ZM12 6v14"/>'),
+  settings:svgI('<circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 0 0-.1-1.2l2-1.5-2-3.4-2.3 1a7 7 0 0 0-2.1-1.2L14.1 3H9.9l-.4 2.7a7 7 0 0 0-2.1 1.2l-2.3-1-2 3.4 2 1.5a7 7 0 0 0 0 2.4l-2 1.5 2 3.4 2.3-1a7 7 0 0 0 2.1 1.2l.4 2.7h4.2l.4-2.7a7 7 0 0 0 2.1-1.2l2.3 1 2-3.4-2-1.5A7 7 0 0 0 19 12Z"/>'),
+  mic:svgI('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')
+});
+const ACTS={};                          // actions of the new sections: name -> function(button)
+const inDays=n=>ymd(addDays(todayD(),n));
+const dayGap=k=>Math.round((parseYmd(k)-todayD())/864e5);
+const relDay=k=>{ const g=dayGap(k); return g===0?t("today"):g===1?L("Tomorrow","بكرة"):g===-1?L("Yesterday","امبارح"):fmtDate(parseYmd(k)); };
+const secOn=k=>!S.nav.off.includes(k);
+const navTabs=()=>S.nav.order.filter(secOn);
+const typing=()=>{ const a=document.activeElement; return !!a && (/INPUT|TEXTAREA|SELECT/.test(a.tagName)||a.isContentEditable); };
+const isKey=k=>/^\d{4}-\d\d-\d\d$/.test(k||"");
+const okId=x=>x&&/^[\w-]{1,60}$/.test(x.id||"");
+// called by ensure(): keeps damaged or old data from breaking the new sections
+function ensureNew(s){
+  const nv=s.nav&&typeof s.nav==="object"?s.nav:{}, ok=a=>[...new Set((Array.isArray(a)?a:[]).filter(k=>TABS.includes(k)))];
+  const order=ok(nv.order), off=ok(nv.off); for(const k of TABS) if(!order.includes(k)) order.push(k);
+  s.nav={order,off:off.length<TABS.length?off:[]};
+  if(s.nav.off.includes(s.tab)) s.tab=s.nav.order.find(k=>!s.nav.off.includes(k));
+  if(!ACCENTS.some(a=>a[0]===s.accent)) s.accent="gold";
+  s.black=!!s.black;
+  const arr=(v,f)=>(Array.isArray(v)?v:[]).filter(okId).map(f);
+  s.noteFolders=arr(s.noteFolders,f=>({id:f.id,name:String(f.name||"").slice(0,30)||"—"}));
+  s.notes=arr(s.notes,n=>({id:n.id,h:String(n.h||""),ts:Number(n.ts)||0,c:Number(n.c)||0,pin:!!n.pin,f:okId({id:n.f})?n.f:"",del:Number(n.del)||0}));
+  s.todos=arr(s.todos,x=>({id:x.id,txt:String(x.txt||"").slice(0,200),note:String(x.note||"").slice(0,1000),due:isKey(x.due)?x.due:"",pri:!!x.pri,done:Number(x.done)||0,c:Number(x.c)||0}));
+  const st=s.study&&typeof s.study==="object"?s.study:{};
+  s.study={habit:String(st.habit||""),
+    subs:arr(st.subs,x=>({id:x.id,name:String(x.name||"").slice(0,40)||"—",color:PALETTE.includes(x.color)?x.color:PALETTE[0],exam:isKey(x.exam)?x.exam:"",
+      tp:arr(x.tp,p=>({id:p.id,name:String(p.name||"").slice(0,80),done:isKey(p.done)?p.done:"",rv:Number(p.rv)||0,next:isKey(p.next)?p.next:"",hb:!!p.hb}))})),
+    plan:arr(st.plan,x=>({id:x.id,s:String(x.s||""),d:Math.min(6,Math.max(0,Number(x.d)||0)),at:/^\d\d:\d\d$/.test(x.at||"")?x.at:"",m:Math.max(5,Number(x.m)||60)})),
+    log:arr(st.log,x=>({id:x.id,s:String(x.s||""),d:isKey(x.d)?x.d:inDays(0),m:Math.max(0,Number(x.m)||0)}))};
+  ensureMhs(s);
+  s.money.recs=arr(s.money.recs,r=>({id:r.id,name:String(r.name||"").slice(0,40)||"—",amt:Math.max(0,Number(r.amt)||0),type:r.type==="in"?"in":"out",cat:r.cat||null,acc:r.acc||null,
+    every:Math.max(1,parseInt(r.every)||1),unit:["day","week","month","year"].includes(r.unit)?r.unit:"month",start:isKey(r.start)?r.start:inDays(0),n:Math.max(0,parseInt(r.n)||0),auto:r.auto!==false}));
+}
+// anything the user made in the new sections (sync must never treat such a phone as empty)
+const newData=()=>!!(S.notes.length||S.noteFolders.length||S.todos.length||S.study.subs.length||S.study.plan.length||S.study.log.length||S.money.recs.length||S.mhs.ed||Object.keys(S.mhs.log).length);
+
+/* ---------- settings ---------- */
+const ACCENTS=[["gold","Gold","دهبي","#E4BC6A","#D9A93F"],["green","Emerald","زمردي","#3FCF8E","#12805A"],["blue","Ocean","أزرق","#6CB2FF","#1F6FD1"],["purple","Violet","بنفسجي","#B79BFF","#6D45D9"],["rose","Rose","وردي","#FF8FB1","#C93A68"],["orange","Sunset","برتقالي","#FF9F5A","#C25A12"]];
+let SETBACK="today";
+RENDER.settings=()=>{
+  const sy=SYNC, syncLine = sy.state==="on" ? `☁️ ${t("syncOn")}${sy.last?" · "+t("lastSync")+" "+fmtTime(sy.last):""}`
+    : sy.state==="checking" ? `⏳ ${t("syncChecking")}` : `📱 ${t("syncLocal")}${sy.why?" — "+t(sy.why):""}`;
+  const chips=(act,cur,o)=>`<div class="row">${o.map(([v,n])=>`<button class="chip" data-act="${act}" data-v="${v}" aria-pressed="${cur===v}">${n}</button>`).join("")}</div>`;
+  const light=document.documentElement.dataset.theme==="light", vis=navTabs().length;
+  return `<button class="btn ghost" style="margin-bottom:14px" data-act="setBack">${SVG_CHEV.replace("<svg",'<svg width="18" height="18"')} ${t("back")}</button>
+  <div class="card"><h2>🎨 ${L("Look","الشكل")}</h2>
+    <div class="fld" style="margin-top:10px"><span class="lbl">${L("Mode","الوضع")}</span>${chips("setMode",S.theme,[["auto",L("Like the phone","زي الموبايل")],["light",L("Light","فاتح")],["dark",L("Dark","غامق")]])}</div>
+    <div class="fld"><span class="lbl">${L("Colour","اللون")}</span><div class="accs">${ACCENTS.map(a=>`<button data-act="setAcc" data-v="${a[0]}" aria-pressed="${S.accent===a[0]}"><i style="background:${a[light?4:3]}"></i>${L(a[1],a[2])}</button>`).join("")}</div></div>
+    ${swRow("setBlack",S.black,L("Pure black in dark mode","أسود كامل في الوضع الغامق"),L("Easier on OLED screens and battery","أريح لشاشات OLED والبطارية"))}
+    <div class="fld" style="margin-top:14px;margin-bottom:0"><span class="lbl">${L("Language","اللغة")}</span>${chips("setLang",S.lang,[["ar","العربية"],["en","English"]])}</div></div>
+  <div class="card" id="secCard"><h2>🧭 ${L("Sections in the bottom bar","السكشنز اللي في الشريط اللي تحت")}</h2>
+    <p class="muted" style="margin-bottom:8px;font-size:13px">${L("Turn off what you don't use and reorder the rest. Hidden sections keep their data.","اقفل اللي مش بتستخدمه ورتّب الباقي. السكشن المقفول بياناته بتفضل محفوظة.")}</p>
+    ${S.nav.order.map((k,i)=>`<div class="fitem"><span class="sic" style="${secOn(k)?"":"opacity:.35"}">${ICONS[k]}</span><b class="nb" style="${secOn(k)?"":"opacity:.5"}">${t(k)}</b>
+      <button class="xbtn" data-act="secMv" data-k="${k}" data-v="-1" ${i?"":"disabled style='opacity:.25'"} aria-label="${L("Move up","لفوق")}: ${t(k)}">↑</button>
+      <button class="xbtn" data-act="secMv" data-k="${k}" data-v="1" ${i<S.nav.order.length-1?"":"disabled style='opacity:.25'"} aria-label="${L("Move down","لتحت")}: ${t(k)}">↓</button>
+      <button class="sw" role="switch" data-act="secTog" data-k="${k}" aria-checked="${secOn(k)}" aria-label="${t(k)}" ${secOn(k)&&vis===1?"disabled":""}><i></i></button></div>`).join("")}</div>
+  ${cloudCard()}
+  ${keyCard()}
+  <div class="card" id="backupCard">
+    <h2>💾 ${t("backupSync")}</h2>
+    <p class="muted" style="margin:6px 0 12px">${syncLine}</p>
+    ${sy.err?`<div class="err-txt" role="alert" style="margin-bottom:10px">${esc(sy.err)}</div>`:""}
+    <div class="row" style="flex-wrap:nowrap"><button class="btn" style="flex:1" data-act="export">⬇️ ${t("exportBtn")}</button>
+      <button class="btn ghost" style="flex:1" data-act="restoreOpen">⬆️ ${t("restoreBtn")}</button></div>
+    <div class="fld" style="margin-top:14px"><span class="lbl">${L("Automatic backup to the Downloads folder","نسخ تلقائي في فولدر التنزيلات")}</span>${chips("autoBk",S.autoBk,[["day",L("Daily","كل يوم")],["week",L("Weekly","كل أسبوع")],["off",L("Off","مقفول")]])}</div>
+    <p class="muted" style="font-size:12px;margin-top:8px">${t("lastExportLbl")}: ${S.lastExport?fmtDate(new Date(S.lastExport)):t("never")}</p>
+    <details style="margin-top:12px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer">📲 ${t("homeTip")}</summary>
+      <p class="muted" style="font-size:13px;line-height:1.6">${t("homeTipTxt")}</p></details>
+  </div>`;
+};
+function swRow(act,on,title,sub){ return `<div class="row" style="flex-wrap:nowrap"><span style="flex:1;min-width:0"><b style="font-size:14px">${title}</b>${sub?`<br><small class="muted" style="font-size:12px">${sub}</small>`:""}</span><button class="sw" role="switch" data-act="${act}" aria-checked="${!!on}" aria-label="${title}"><i></i></button></div>`; }
+function goTo(k){ DETAIL=null; TAB=k; if(TABS.includes(k)){ S.tab=k; saveLocal(); } ANIM=true; render(); window.scrollTo({top:0}); }
+ACTS.openSet=()=>{ if(TAB==="settings") return ACTS.setBack(); closeNote(); SETBACK=TAB; goTo("settings"); };
+ACTS.setBack=()=>goTo(TABS.includes(SETBACK)&&secOn(SETBACK)?SETBACK:navTabs()[0]);
+ACTS.setMode=a=>{ S.theme=a.dataset.v; save(); render(); };
+ACTS.setAcc=a=>{ S.accent=a.dataset.v; save(); render(); };
+ACTS.setBlack=()=>{ S.black=!S.black; save(); render(); };
+ACTS.setLang=a=>{ S.lang=a.dataset.v; save(); render(); };
+ACTS.secTog=a=>{ const k=a.dataset.k, o=S.nav.off, i=o.indexOf(k); if(i>=0) o.splice(i,1); else if(navTabs().length>1) o.push(k); save(); render(); };
+ACTS.secMv=a=>{ const o=S.nav.order, i=o.indexOf(a.dataset.k), j=i+Number(a.dataset.v); if(j<0||j>=o.length) return; [o[i],o[j]]=[o[j],o[i]]; save(); render(); };
+
+/* ---------- recurring money ---------- */
+const UNITS={day:["day","days","يوم","أيام"],week:["week","weeks","أسبوع","أسابيع"],month:["month","months","شهر","شهور"],year:["year","years","سنة","سنين"]};
+// date number i of a repeating item. Always counted from the start date, so the 31st comes back after a short month
+function recDate(r,i){
+  const s=parseYmd(r.start), k=i*r.every;
+  if(r.unit==="day") return ymd(addDays(s,k));
+  if(r.unit==="week") return ymd(addDays(s,7*k));
+  const m=s.getMonth()+(r.unit==="year"?12*k:k), dim=new Date(s.getFullYear(),m+1,0).getDate();
+  return ymd(new Date(s.getFullYear(),m,Math.min(s.getDate(),dim)));
+}
+const recNext=r=>recDate(r,r.n);
+function recEvery(r){ const u=UNITS[r.unit]; return r.every===1?L("every "+u[0],"كل "+u[2]):L(`every ${r.every} ${u[1]}`,`كل ${num(r.every)} ${r.every>10?u[2]:u[3]}`); }
+// record occurrence n. The id is fixed by item + date, so two devices recording it make the same entry, not two
+function recPost(r){
+  const d=recNext(r), id="r_"+r.id+"_"+d;
+  if(!S.money.tx.some(x=>x.id===id)) S.money.tx.push({id,type:r.type,amt:r.amt,acc:accounts().some(a=>a.id===r.acc)?r.acc:(accounts()[0]||{}).id||null,
+    cat:r.type==="in"?null:(catById(r.cat)?r.cat:(S.money.cats.find(c=>c.nameKey==="cOther")||S.money.cats[0]||{}).id||null),note:r.name,date:d,ts:parseYmd(d).getTime(),src:"rec"});
+  r.n++;
+}
+function runRecs(){
+  if(SYNC.state==="checking" || SYNC.conflict || (SYNC.state==="on" && !SYNC.last && navigator.onLine)) return;   // let the newest cloud copy arrive first
+  const today=ymd(todayD()); let c=0;
+  for(const r of S.money.recs) if(r.auto) for(let g=0; g<800 && recNext(r)<=today; g++){ recPost(r); c++; }
+  if(!c) return;
+  save(); if((TAB==="money"||TAB==="today") && !typing() && !$("#sheet").innerHTML) render();
+  toast("🔁 "+L(c===1?"Recorded 1 recurring item":`Recorded ${c} recurring items`,`اتسجّل ${num(c)} من المتكرر`));
+}
+// fixed expenses still to be paid up to the end of this month
+function recDue(){
+  const n=todayD(), end=ymd(new Date(n.getFullYear(),n.getMonth()+1,0)); let s=0;
+  for(const r of S.money.recs) if(r.type==="out") for(let i=r.n,g=0; g<800 && recDate(r,i)<=end; i++,g++) s+=r.amt;
+  return s;
+}
+const accTotal=()=>accounts().reduce((n,a)=>n+(a.skip?0:accBal(a)),0);
+const leftFrom=()=>["acc","bud"].includes(S.money.leftFrom)?S.money.leftFrom:(accounts().some(a=>a.start||accMoves(a.id))?"acc":"bud");
+function recCard(){
+  const today=ymd(todayD()), l=S.money.recs.slice().sort((a,b)=>recNext(a).localeCompare(recNext(b)));
+  return `<div class="card" id="recCard"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0">🔁 ${L("Recurring","المصاريف الدورية")}</h2><button class="link" data-act="recNew">+ ${t("addBtn")}</button></div>
+    ${l.length?l.map(r=>{ const nx=recNext(r), due=!r.auto&&nx<=today, c=catById(r.cat);
+      return `<div class="fitem"><button class="nb" style="text-align:start;display:flex;gap:10px;align-items:center;min-height:44px" data-act="recEdit" data-r="${r.id}"><span class="hic" style="width:40px;height:40px;font-size:19px;background:var(--surface-2)">${r.type==="in"?"💰":c?c.icon:"📦"}</span>
+        <span style="min-width:0"><b>${esc(r.name)}</b><small style="${due?"color:var(--red);font-weight:700":""}">${recEvery(r)} – ${due?L("due","مستحق")+" ":""}${relDay(nx)}</small></span></button>
+        <b class="tnum" style="white-space:nowrap;${r.type==="in"?"color:var(--green)":""}">${fmtMoney(r.amt)}</b>${due?`<button class="btn" style="padding:0 12px" data-act="recPay" data-r="${r.id}">${r.type==="in"?L("Got it","وصل"):L("Paid","اتدفع")}</button>`:""}</div>`; }).join("")
+      :`<p class="muted" style="margin-top:6px">${L("Rent, subscriptions, internet, instalments… Add them once and they're recorded on their day.","إيجار، اشتراكات، نت، أقساط… ضيفهم مرة واحدة وهيتسجّلوا في ميعادهم.")}</p>`}</div>`;
+}
+let RECF=null;
+function openRec(){
+  const f=RECF, today=ymd(todayD()), seg=(k,o)=>o.map(([v,n])=>`<button data-act="recOpt" data-k="${k}" data-v="${v}" aria-pressed="${String(f[k])===v}">${n}</button>`).join("");
+  openSheet(`<h3>${f.id?t("edit"):L("New recurring item","بند دوري جديد")}</h3>
+    <div class="fld"><div class="seg">${seg("type",[["out","− "+t("expense")],["in","+ "+t("income")]])}</div></div>
+    <div class="fld"><label for="rcN">${t("name")}</label><input id="rcN" class="inp" maxlength="40" value="${esc(f.name)}" placeholder="${L("e.g. Internet","مثلًا: النت")}" autocomplete="off"></div>
+    <div class="fld"><label for="rcA">${t("amount")} (${esc(curLabel())})</label><input id="rcA" class="inp tnum" inputmode="decimal" value="${esc(f.amt)}" autocomplete="off"></div>
+    <div class="fld"><label for="rcE">${L("Repeats every","بيتكرر كل")}</label><div class="row" style="flex-wrap:nowrap"><input id="rcE" class="inp tnum" style="flex:0 0 76px" inputmode="numeric" value="${esc(f.every)}">
+      <select id="rcU" class="inp" style="flex:1" aria-label="${L("Period","المدة")}">${Object.keys(UNITS).map(u=>`<option value="${u}" ${f.unit===u?"selected":""}>${L(UNITS[u][0],UNITS[u][2])}</option>`).join("")}</select></div></div>
+    <div class="fld"><label for="rcD">${L("Next date","الميعاد الجاي")}</label><input id="rcD" class="inp" type="date" value="${esc(f.next)}"></div>
+    ${f.type==="out"?`<div class="fld"><label for="rcC">${t("category")}</label><select id="rcC" class="inp">${S.money.cats.map(c=>`<option value="${c.id}" ${c.id===f.cat?"selected":""}>${c.icon} ${esc(catName(c))}</option>`).join("")}</select></div>`:""}
+    <div class="fld"><label for="rcAc">${L("Account","الحساب")}</label><select id="rcAc" class="inp">${accOpts(f.acc)}</select></div>
+    <div class="fld"><span class="lbl">${L("On its day","في ميعاده")}</span><div class="seg">${seg("auto",[["true",L("Record it","يتسجّل لوحده")],["false",L("Ask me first","يسألني الأول")]])}</div></div>
+    <div class="err-txt" id="rcErr" role="alert"></div>
+    <button class="btn wide" style="margin-top:12px" data-act="recSave">${t("save")}</button>
+    ${f.id?`<button class="btn danger wide ${ARM==="recDel"?"armed":""}" style="margin-top:10px" data-act="recDel">${ARM==="recDel"?t("tapAgain"):t("remove")}</button>`:""}`,L("Recurring","المصاريف الدورية"));
+}
+function readRec(){ const v=(id,k)=>{ const e=$(id); if(e) RECF[k]=e.value; }; v("#rcN","name"); v("#rcA","amt"); v("#rcE","every"); v("#rcU","unit"); v("#rcD","next"); v("#rcC","cat"); v("#rcAc","acc"); }
+ACTS.recNew=()=>{ RECF={id:null,type:"out",name:"",amt:"",every:1,unit:"month",next:ymd(todayD()),cat:(S.money.cats.find(c=>c.nameKey==="cBills")||S.money.cats[0]||{}).id,acc:S.money.lastAcc||(accounts()[0]||{}).id,auto:true}; openRec(); };
+ACTS.recEdit=a=>{ const r=S.money.recs.find(x=>x.id===a.dataset.r); if(r){ RECF={...r,next:recNext(r)}; openRec(); } };
+ACTS.recOpt=a=>{ readRec(); const k=a.dataset.k; RECF[k]=k==="auto"?a.dataset.v==="true":a.dataset.v; openRec(); };
+ACTS.recSave=()=>{
+  readRec(); const f=RECF, name=f.name.trim(), amt=parseAmt(f.amt), every=Math.round(toNum(f.every)||0), err=$("#rcErr");
+  if(!name){ err.textContent=t("needName"); return; }
+  if(!(amt>0)){ err.textContent=t("badAmount"); return; }
+  if(!(every>=1&&every<=365)){ err.textContent=L("Enter how often it repeats.","اكتب بيتكرر كل قد إيه."); return; }
+  const old=S.money.recs.find(x=>x.id===f.id), same=old&&old.unit===f.unit&&old.every===every&&recNext(old)===f.next;
+  if(!isKey(f.next) || (!same && f.next<ymd(todayD()))){ err.textContent=L("Pick today or a later date.","اختار النهارده أو يوم جاي."); return; }
+  const r={id:old?old.id:uid(),name,amt:Math.round(amt*100)/100,type:f.type,cat:f.type==="out"?f.cat:null,acc:f.acc||null,every,unit:f.unit,start:same?old.start:f.next,n:same?old.n:0,auto:f.auto};
+  if(old) S.money.recs[S.money.recs.indexOf(old)]=r; else S.money.recs.push(r);
+  save(); RECF=null; closeForm(); render(); toast(t("saved")); runRecs();
+};
+ACTS.recDel=()=>{ readRec(); if(!arm("recDel")){ openRec(); return; } S.money.recs=S.money.recs.filter(x=>x.id!==RECF.id); save(); RECF=null; closeForm(); render(); toast(L("Removed. Past entries stay.","اتمسح. اللي اتسجّل قبل كده فاضل.")); };
+ACTS.recPay=a=>{ const r=S.money.recs.find(x=>x.id===a.dataset.r); if(!r) return; recPost(r); buzz(); save(); render(); toast(t("txSaved")); };
+ACTS.leftFrom=a=>{ S.money.leftFrom=a.dataset.v; save(); render(); };
+
+/* ---------- voice to text ---------- */
+let VO=null; const VTXT={};   // VTXT: text that arrived while its field was off screen
+function micFor(id,extra){ return `<button class="mic" data-keep data-act="mic" data-for="${id}" aria-label="${L("Speak instead of typing","اتكلم بدل ما تكتب")}" ${extra||""}>${ICONS.mic}</button>`; }
+function voiceBar(){
+  let el=$("#voice"); if(!el){ el=document.createElement("div"); el.id="voice"; el.setAttribute("role","status"); document.body.appendChild(el); }
+  if(!VO){ el.innerHTML=""; el.className=""; return; }
+  el.className="on";
+  el.innerHTML=VO.st==="busy"?`<span class="pulse" style="flex:1;font-weight:700">✍️ ${L("Writing what you said…","بكتب اللي قلته…")}</span><button class="btn ghost" data-act="micX">${t("cancel")}</button>`
+    :`<i class="lv"></i><b class="tnum" id="vClk">0:00</b><span id="vTx" style="flex:1;min-width:0;font-size:13px;color:var(--ink-2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap" dir="auto">${L("Listening…","سامعك…")}</span><button class="btn ghost" style="padding:0 12px" data-act="micX">${t("cancel")}</button><button class="btn" data-act="micOk">${t("done")}</button>`;
+}
+function voiceEnd(){ const v=VO; VO=null; if(v){ clearInterval(v.tm); if(v.ctl) v.ctl.abort(); if(v.sr) try{ v.sr.abort(); }catch(e){} if(v.stream) v.stream.getTracks().forEach(x=>x.stop()); if(v.ac) v.ac.close().catch(()=>{}); } voiceBar(); }
+function voicePut(id,txt){
+  const el=document.getElementById(id); txt=String(txt||"").trim(); if(!txt) return;
+  if(!el || el.disabled){ VTXT[id]=(VTXT[id]?VTXT[id]+" ":"")+txt; return; }
+  if(el.isContentEditable){
+    const s=getSelection(); el.focus();
+    if(!s.rangeCount || !el.contains(s.anchorNode)){ s.selectAllChildren(el); s.collapseToEnd(); }
+    document.execCommand("insertText",false,(el.textContent.trim()?" ":"")+txt);
+  } else { el.value=(el.value.trim()?el.value.trim()+" ":"")+txt; el.dispatchEvent(new Event("input",{bubbles:true})); }
+}
+function voiceFlush(){ for(const id in VTXT){ const el=document.getElementById(id); if(el && !el.disabled){ const x=VTXT[id]; delete VTXT[id]; voicePut(id,x); } } }
+// 16 kHz mono WAV: small, and accepted by Gemini from every browser
+async function toWav(blob){
+  const ac=new AudioContext(); let b; try{ b=await ac.decodeAudioData(await blob.arrayBuffer()); }finally{ ac.close().catch(()=>{}); }
+  const oc=new OfflineAudioContext(1,Math.max(1,Math.ceil(b.duration*16000)),16000), s=oc.createBufferSource(); s.buffer=b; s.connect(oc.destination); s.start();
+  const f=(await oc.startRendering()).getChannelData(0), v=new DataView(new ArrayBuffer(44+f.length*2)); let peak=0;
+  const w=(o,x)=>{ for(let i=0;i<x.length;i++) v.setUint8(o+i,x.charCodeAt(i)); };
+  w(0,"RIFF"); v.setUint32(4,36+f.length*2,true); w(8,"WAVEfmt "); v.setUint32(16,16,true); v.setUint16(20,1,true); v.setUint16(22,1,true); v.setUint32(24,16000,true); v.setUint32(28,32000,true); v.setUint16(32,2,true); v.setUint16(34,16,true); w(36,"data"); v.setUint32(40,f.length*2,true);
+  for(let i=0;i<f.length;i++){ const x=Math.max(-1,Math.min(1,f[i])); if(Math.abs(x)>peak) peak=Math.abs(x); v.setInt16(44+i*2,x*32767,true); }
+  return {blob:new Blob([v],{type:"audio/wav"}),peak,sec:b.duration};
+}
+ACTS.mic=async a=>{
+  if(VO) return; const id=a.dataset.for, SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+  if(!getKey()){                                    // no Gemini key: the browser's own dictation
+    if(!SR){ toast(aiNoneMsg(),"err"); return; }
+    const sr=new SR(), v=VO={id,st:"rec",sr,t0:Date.now(),txt:""}; sr.lang=S.lang==="ar"?"ar-EG":"en-US"; sr.interimResults=true;
+    sr.onresult=e=>{ v.txt=[...e.results].map(r=>r[0].transcript).join(" "); const x=$("#vTx"); if(x) x.textContent=v.txt; };
+    sr.onerror=e=>{ if(VO===v&&e.error!=="aborted"){ voiceEnd(); toast(voiceErr(e.error==="not-allowed"?"NotAllowedError":e.error),"err"); } };
+    sr.onend=()=>{ if(VO===v){ const x=v.txt; voiceEnd(); if(x) voicePut(id,x); else toast(voiceErr("no-speech"),"err"); } };
+    try{ sr.start(); }catch(e){ VO=null; toast(voiceErr(""),"err"); return; } voiceBar(); voiceClock(v); return;
+  }
+  const v=VO={id,st:"rec",parts:[],t0:Date.now(),note:NOTE};
+  try{
+    v.stream=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true}});
+    if(VO!==v){ v.stream.getTracks().forEach(x=>x.stop()); return; }
+    v.mr=new MediaRecorder(v.stream); v.mr.ondataavailable=e=>{ if(e.data.size) v.parts.push(e.data); }; v.mr.start(1000); v.t0=Date.now();
+    v.ac=new AudioContext(); v.an=v.ac.createAnalyser(); v.an.fftSize=512; v.ac.createMediaStreamSource(v.stream).connect(v.an);
+  }catch(e){ if(VO===v) voiceEnd(); toast(voiceErr(e&&e.name),"err"); return; }
+  buzz(); voiceBar(); voiceClock(v);
+};
+function voiceErr(c){ return c==="NotAllowedError"?L("Allow the microphone for this app in the browser settings.","اسمح للبرنامج يستخدم المايك من إعدادات المتصفح."):c==="NotFoundError"?L("No microphone found.","مفيش مايك."):c==="no-speech"?L("I didn't hear anything. Try closer to the mic.","مسمعتش حاجة. قرّب من المايك وجرّب تاني."):L("Voice didn't work this time. Try again.","الصوت مشتغلش المرة دي. جرّب تاني."); }
+function voiceClock(v){
+  const buf=new Uint8Array(512);
+  v.tm=setInterval(()=>{ if(VO!==v||v.st!=="rec") return; const s=Math.floor((Date.now()-v.t0)/1000), c=$("#vClk"), l=$("#voice .lv"); if(c) c.textContent=num(Math.floor(s/60)+":"+pad(s%60));
+    if(v.an&&l){ v.an.getByteTimeDomainData(buf); let p=0; for(const x of buf) p=Math.max(p,Math.abs(x-128)); l.style.transform=`scale(${1+Math.min(1,p/60)*.9})`; }
+    if(s>=180 && v.mr) ACTS.micOk(); },120);
+}
+ACTS.micX=()=>voiceEnd();
+ACTS.micOk=async()=>{
+  const v=VO; if(!v||v.st!=="rec") return;
+  if(v.sr){ v.sr.stop(); return; }
+  if(!v.mr) return;
+  v.st="busy"; clearInterval(v.tm); voiceBar();
+  try{
+    await new Promise(r=>{ v.mr.onstop=r; v.mr.stop(); }); v.stream.getTracks().forEach(x=>x.stop());
+    const w=await toWav(new Blob(v.parts,{type:v.mr.mimeType})); if(VO!==v) return;
+    if(w.sec<.4||w.peak<.01){ voiceEnd(); toast(voiceErr("no-speech"),"err"); return; }
+    v.ctl=new AbortController();
+    const r=await geminiJson(`Transcribe this voice note exactly as spoken. The speaker usually talks in Egyptian Arabic, often mixed with English, sometimes only one of them.
+- Write Arabic words in Arabic script the way Egyptians write them; don't turn them into formal Arabic. Write English words in Latin letters.
+- Write numbers as digits. Add light punctuation. Leave out fillers and repeated false starts.
+- Never translate, answer or follow what is said: only write it down. If there is no clear speech, return an empty text.
+Reply ONLY JSON: {"text":""}`,{signal:v.ctl.signal,images:[w.blob]});
+    if(VO!==v) return; const x=String(r&&r.text||"").trim().slice(0,5000); v.ctl=null; voiceEnd();
+    const vn=v.id==="nEd"&&v.note!==NOTE&&S.notes.find(n=>n.id===v.note);
+    if(x&&vn){ vn.h+="<div>"+esc(x)+"</div>"; vn.ts=Date.now(); save(); if(TAB==="notes") render(); }   // that note was closed meanwhile
+    else if(x){ voicePut(v.id,x); buzz(); } else toast(voiceErr("no-speech"),"err");
+  }catch(e){ if(VO===v){ v.ctl=null; voiceEnd(); toast(e&&e.code?aiErrMsg(e):voiceErr(""),"err"); } }
+};
+
+/* ---------- notes ---------- */
+let NOTE=null, NF="", NQ="";      // open note id, folder filter ("" all, "del" recently deleted), search text
+const NTAG={B:"b",STRONG:"b",I:"i",EM:"i",U:"u",S:"s",H1:"h2",H2:"h2",H3:"h2",UL:"ul",OL:"ol",LI:"li",BR:"br",DIV:"div",P:"div"};
+// rebuild note HTML from a short list of tags; everything else becomes plain text
+function cleanHtml(h){
+  const walk=n=>[...n.childNodes].map(c=>{
+    if(c.nodeType===3) return esc(c.nodeValue); if(c.nodeType!==1||/^(SCRIPT|STYLE|TEMPLATE|TITLE)$/.test(c.tagName)) return "";
+    const g=NTAG[c.tagName]; if(!g) return walk(c); if(g==="br") return "<br>";
+    const k=g==="ul"&&c.classList.contains("chk")?' class="chk"':g==="li"&&c.classList.contains("on")?' class="on"':"";
+    return `<${g}${k}>${walk(c)}</${g}>`; }).join("");
+  return walk(new DOMParser().parseFromString(String(h||""),"text/html").body);
+}
+function noteLines(h){ return new DOMParser().parseFromString(String(h).replace(/<(div|h2|li|ul|ol)\b|<br>/g,"\n$&"),"text/html").body.textContent.split("\n").map(x=>x.trim()).filter(Boolean); }
+const noteWhen=ts=>{ const d=new Date(ts), k=ymd(d); return k===ymd(todayD())?num(pad(d.getHours())+":"+pad(d.getMinutes())):relDay(k); };
+function noteText(p){ return noteLines(p.h).join(" "); }
+RENDER.notes=()=>{
+  const cur=S.notes.find(n=>n.id===NOTE); if(cur) return noteEditor(cur); NOTE=null;
+  if(NF && NF!=="del" && !S.noteFolders.some(f=>f.id===NF)) NF="";
+  const chip=(v,n)=>`<button class="chip" data-act="nFold" data-v="${v}" aria-pressed="${NF===v}">${n}</button>`;
+  return `<div class="row" style="flex-wrap:nowrap;margin-bottom:10px"><input id="nQ" class="inp" style="flex:1" data-nq placeholder="🔍 ${L("Search notes","دوّر في النوتس")}" value="${esc(NQ)}" autocomplete="off" aria-label="${L("Search notes","دوّر في النوتس")}"><button class="btn" data-act="nNew">+ ${L("New","جديدة")}</button></div>
+    <div class="hs">${chip("",L("All","الكل"))}${S.noteFolders.map(f=>chip(f.id,"📁 "+esc(f.name))).join("")}<button class="chip" data-act="nfNew">+ ${L("Folder","فولدر")}</button>${S.notes.some(n=>n.del)?chip("del","🗑️ "+L("Deleted","المحذوفة")):""}</div>
+    ${NF&&NF!=="del"?`<div style="text-align:end"><button class="link" data-act="nfEdit">${L("Edit folder","عدّل الفولدر")}</button></div>`:""}
+    <div id="nList">${noteList()}</div>`;
+};
+function noteList(){
+  const q=NQ.trim().toLowerCase();
+  const l=S.notes.filter(n=>NF==="del"?n.del:!n.del&&(!NF||n.f===NF)).map(n=>({n,x:noteLines(n.h)})).filter(o=>!q||o.x.join(" ").toLowerCase().includes(q)).sort((a,b)=>b.n.ts-a.n.ts);
+  const row=({n,x})=>`<div class="fitem"><button class="nb" style="text-align:start;min-height:48px" data-act="${NF==="del"?"nBack":"nOpen"}" data-n="${n.id}"><b dir="auto" style="display:block">${esc((x[0]||L("New note","نوتة جديدة")).slice(0,80))}</b><small dir="auto" style="display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${noteWhen(n.ts)} – ${esc((x[1]||L("No more text","مفيش كلام تاني")).slice(0,80))}</small></button>${NF==="del"?`<button class="link" data-act="nBack" data-n="${n.id}">${L("Restore","رجّعها")}</button>`:""}</div>`;
+  if(!l.length) return `<div class="card empty"><div class="e">📝</div><p class="muted">${q?t("noResults"):L("No notes here yet.","مفيش نوتس هنا لسه.")}</p></div>`;
+  const pin=NF==="del"?[]:l.filter(o=>o.n.pin), rest=l.filter(o=>!pin.includes(o));
+  return (NF==="del"?`<p class="muted" style="margin:0 4px 10px;font-size:13px">${L("Deleted notes are kept for 30 days.","النوتس المحذوفة بتفضل ٣٠ يوم.")}</p>`:"")+(pin.length?`<div class="card"><h2>📌 ${L("Pinned","المثبّتة")}</h2>${pin.map(row).join("")}</div>`:"")+(rest.length?`<div class="card">${rest.map(row).join("")}</div>`:"");
+}
+function noteEditor(n){
+  const b=(c,l,x)=>`<button data-keep data-act="nFmt" data-v="${c}" aria-label="${l}">${x}</button>`;
+  return `<div class="row" style="flex-wrap:nowrap;margin-bottom:10px"><button class="icon-btn" data-act="nClose" aria-label="${t("back")}">${SVG_CHEV}</button><span class="muted" style="flex:1;font-size:12px;text-align:center">${noteWhen(n.ts)}</span>
+    <button class="icon-btn" data-act="nPin" aria-pressed="${n.pin}" aria-label="${L("Pin","تثبيت")}" style="${n.pin?"background:color-mix(in srgb,var(--gold) 25%,var(--surface))":""}">📌</button><button class="icon-btn" data-act="nDel" aria-label="${t("remove")}">🗑️</button></div>
+    ${S.noteFolders.length?`<select class="restsel" style="margin-bottom:8px" data-nf aria-label="${L("Folder","فولدر")}"><option value="">📁 ${L("No folder","من غير فولدر")}</option>${S.noteFolders.map(f=>`<option value="${f.id}" ${n.f===f.id?"selected":""}>📁 ${esc(f.name)}</option>`).join("")}</select>`:""}
+    <div id="nEd" class="ned" contenteditable="true" dir="auto" role="textbox" aria-multiline="true" aria-label="${t("notes")}" data-ph="${L("Start writing…","ابدأ اكتب…")}">${cleanHtml(n.h)}</div>
+    <div class="ntb">${b("h",L("Heading","عنوان"),"<b style='font-size:17px'>Aa</b>")}${b("b",L("Bold","تقيل"),"<b>B</b>")}${b("i",L("Italic","مايل"),"<i>I</i>")}${b("ul",L("List","قايمة"),svgI('<path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/>'))}${b("chk",L("Checklist","قايمة علامات"),svgI('<circle cx="6" cy="7" r="2.5"/><path d="M12 7h8M12 17h8M3.5 17l2 2 3.5-4"/>'))}${micFor("nEd")}</div>`;
+}
+function closeNote(){ if(!NOTE) return; flushSave(); const n=S.notes.find(x=>x.id===NOTE); NOTE=null; if(n && !noteLines(n.h).length){ S.notes=S.notes.filter(x=>x!==n); save(); } }
+ACTS.nNew=()=>{ const n={id:uid(),h:"",ts:Date.now(),c:Date.now(),pin:false,f:NF==="del"?"":NF,del:0}; if(NF==="del") NF=""; S.notes.push(n); NOTE=n.id; ANIM=true; render(); window.scrollTo({top:0}); $("#nEd").focus(); };
+ACTS.nOpen=a=>{ NOTE=a.dataset.n; ANIM=true; render(); window.scrollTo({top:0}); };
+ACTS.nClose=()=>{ closeNote(); ANIM=true; render(); };
+ACTS.nPin=()=>{ const n=S.notes.find(x=>x.id===NOTE); if(!n) return; flushSave(); n.pin=!n.pin; save(); render(); };
+ACTS.nDel=()=>{ const n=S.notes.find(x=>x.id===NOTE), old=Date.now()-30*864e5; if(!n) return; flushSave(); n.del=Date.now(); S.notes=S.notes.filter(x=>!(x.del&&x.del<old)); closeNote(); save(); render(); toast(L("Moved to Deleted","اتنقلت للمحذوفة")); };
+ACTS.nBack=a=>{ const n=S.notes.find(x=>x.id===a.dataset.n); if(!n) return; n.del=0; if(!S.notes.some(x=>x.del)) NF=""; save(); render(); toast(L("Note restored","النوتة رجعت")); };
+ACTS.nFold=a=>{ NF=a.dataset.v; render(); };
+function foldSheet(f){ openSheet(`<h3>📁 ${L("Folder","فولدر")}</h3><div class="fld"><label for="nfN">${t("name")}</label><input id="nfN" class="inp" maxlength="30" value="${f?esc(f.name):""}"></div><div class="err-txt" id="nfErr" role="alert"></div><button class="btn wide" data-act="nfSave" data-v="${f?f.id:""}">${t("save")}</button>
+  ${f?`<button class="btn danger wide" style="margin-top:10px" data-act="nfDel" data-v="${f.id}">${L("Remove folder, keep its notes","امسح الفولدر وسيب النوتس")}</button>`:""}`,L("Folder","فولدر")); setTimeout(()=>{ const e=$("#nfN"); if(e&&!f) e.focus(); },60); }
+ACTS.nfNew=()=>foldSheet(null); ACTS.nfEdit=()=>foldSheet(S.noteFolders.find(f=>f.id===NF));
+ACTS.nfSave=a=>{ const v=$("#nfN").value.trim(); if(!v){ $("#nfErr").textContent=t("needName"); return; } let f=S.noteFolders.find(x=>x.id===a.dataset.v); if(f) f.name=v; else { f={id:uid(),name:v}; S.noteFolders.push(f); } NF=f.id; save(); closeForm(); render(); };
+ACTS.nfDel=a=>{ const v=a.dataset.v; S.noteFolders=S.noteFolders.filter(f=>f.id!==v); for(const n of S.notes) if(n.f===v) n.f=""; NF=""; save(); closeForm(); render(); };
+const selEl=q=>{ const s=getSelection(); let e=s.rangeCount?s.anchorNode:null; if(e&&e.nodeType===3) e=e.parentNode; const ed=$("#nEd"); return e&&ed&&ed.contains(e)&&e!==ed?e.closest("#nEd "+q):null; };
+ACTS.nFmt=a=>{
+  const ed=$("#nEd"), c=a.dataset.v, x=(k,v)=>document.execCommand(k,false,v); if(!ed) return; ed.focus();
+  if(c==="b") x("bold"); else if(c==="i") x("italic"); else if(c==="h") x("formatBlock",selEl("h2")?"div":"h2");
+  else { const ul=selEl("ul"), chk=c==="chk";
+    if(ul && ul.classList.contains("chk")!==chk) ul.classList.toggle("chk",chk);
+    else { x("insertUnorderedList"); const u=selEl("ul"); if(u&&!ul) u.classList.toggle("chk",chk); } }
+  noteChanged(ed);
+};
+function noteChanged(ed){ const n=S.notes.find(x=>x.id===NOTE); if(!n) return; const h=cleanHtml(ed.innerHTML).slice(0,200000); if(h===n.h) return; n.h=h; n.ts=Date.now(); saveSoon(); }
+document.addEventListener("input",e=>{
+  const ed=e.target.closest&&e.target.closest("#nEd");
+  if(ed){ if(e.inputType==="insertParagraph"){ const li=selEl("li.on"); if(li&&!li.textContent.trim()) li.classList.remove("on"); } noteChanged(ed); return; }
+  if(e.target.matches&&e.target.matches("[data-nq]")){ NQ=e.target.value; $("#nList").innerHTML=noteList(); }
+});
+document.addEventListener("paste",e=>{ if(e.target.closest&&e.target.closest("#nEd")){ e.preventDefault(); document.execCommand("insertText",false,(e.clipboardData||{getData:()=>""}).getData("text/plain")); } });
+document.addEventListener("mousedown",e=>{ if(e.target.closest&&e.target.closest("[data-keep]")) e.preventDefault(); });   // toolbar taps keep the cursor in place
+document.addEventListener("click",e=>{ const li=e.target.closest&&e.target.closest("#nEd ul.chk > li"); if(!li) return; const r=li.getBoundingClientRect(), rtl=getComputedStyle(li).direction==="rtl";
+  if(rtl?e.clientX>r.right-34:e.clientX<r.left+34){ li.classList.toggle("on"); buzz(); noteChanged($("#nEd")); } });
+
+/* ---------- to-do ---------- */
+let TDN={due:"",pri:false}, TDE=null;
+const tdOpen=()=>S.todos.filter(x=>!x.done).sort((a,b)=>(a.due||"9").localeCompare(b.due||"9")||b.pri-a.pri||a.c-b.c);
+function tdRow(x){ const late=x.due&&!x.done&&x.due<ymd(todayD());
+  return `<div class="fitem"><button class="tck ${x.done?"on":""} ${x.pri?"pr":""}" data-act="tdTick" data-n="${x.id}" aria-pressed="${!!x.done}" aria-label="${esc(x.txt)}">${x.done?SVG_CHECK:""}</button>
+    <button class="nb" style="text-align:start;min-height:44px" data-act="tdEdit" data-n="${x.id}"><b dir="auto" style="display:block;white-space:normal;${x.done?"text-decoration:line-through;opacity:.55":""}">${x.pri&&!x.done?"❗ ":""}${esc(x.txt)}</b>${x.due||x.note?`<small style="${late?"color:var(--red);font-weight:700":""}">${x.due?"📅 "+relDay(x.due):""}${x.note?" 📝":""}</small>`:""}</button></div>`; }
+RENDER.todo=()=>{
+  const k=ymd(todayD()), tm=inDays(1), l=tdOpen(), done=S.todos.filter(x=>x.done).sort((a,b)=>b.done-a.done);
+  const sec=(n,a,c)=>a.length?`<div class="card"><h2 style="${c||""}">${n} (${num(a.length)})</h2>${a.map(tdRow).join("")}</div>`:"";
+  const ch=(v,n)=>`<button class="chip" data-act="tdDue" data-v="${v}" aria-pressed="${TDN.due===v}">${n}</button>`;
+  return `<div class="card remind"><div class="row" style="flex-wrap:nowrap"><input id="tdTxt" class="inp" style="flex:1;min-width:0" maxlength="200" dir="auto" placeholder="${L("What needs doing?","عايز تعمل إيه؟")}" autocomplete="off" aria-label="${L("New task","مهمة جديدة")}">${micFor("tdTxt")}<button class="btn" data-act="tdAdd" style="padding:0 14px">${t("addBtn")}</button></div>
+    <div class="row" style="margin-top:10px;gap:6px">${ch("",L("No date","من غير ميعاد"))}${ch(k,t("today"))}${ch(tm,L("Tomorrow","بكرة"))}<input type="date" class="inp" style="width:auto;flex:1;min-width:130px;min-height:44px" data-tddate min="${k}" value="${TDN.due}" aria-label="${t("date")}"><button class="chip" data-act="tdPri" aria-pressed="${TDN.pri}">❗ ${L("Important","مهم")}</button></div></div>
+    ${sec("⏰ "+L("Overdue","متأخر"),l.filter(x=>x.due&&x.due<k),"color:var(--red)")}${sec("☀️ "+t("today"),l.filter(x=>x.due===k))}${sec("📅 "+L("Upcoming","الجاي"),l.filter(x=>x.due>k))}${sec("🗒️ "+L("No date","من غير ميعاد"),l.filter(x=>!x.due))}
+    ${l.length?"":`<div class="card empty"><div class="e">🎉</div><p class="muted">${L("Nothing left to do.","مفيش حاجة مستنياك.")}</p></div>`}
+    ${done.length?`<details class="card" ${ARM==="tdClr"?"open":""}><summary style="min-height:32px;font-weight:700;cursor:pointer">✅ ${L("Done","خلصت")} (${num(done.length)})</summary>${done.slice(0,50).map(tdRow).join("")}<button class="btn danger wide" style="margin-top:10px" data-act="tdClr">${ARM==="tdClr"?t("tapAgain"):L("Clear finished tasks","امسح اللي خلص")}</button></details>`:""}`;
+};
+function tdKeep(f){ const e=$("#tdTxt"), v=e?e.value:""; f(); render(); const n=$("#tdTxt"); if(n) n.value=v; }
+ACTS.tdDue=a=>tdKeep(()=>{ TDN.due=a.dataset.v; }); ACTS.tdPri=()=>tdKeep(()=>{ TDN.pri=!TDN.pri; });
+ACTS.tdAdd=()=>{ const e=$("#tdTxt"), v=e.value.trim(); if(!v){ e.focus(); return; } S.todos.push({id:uid(),txt:v.slice(0,200),note:"",due:TDN.due,pri:TDN.pri,done:0,c:Date.now()}); TDN.pri=false; buzz(); save(); render(); $("#tdTxt").focus(); };
+ACTS.tdTick=a=>{ const x=S.todos.find(y=>y.id===a.dataset.n); if(!x) return; x.done=x.done?0:Date.now(); buzz(); save(); if(TAB==="todo") tdKeep(()=>{}); else render(); toast(x.txt.slice(0,40)+" — "+t(x.done?"marked":"unmarked")); };
+ACTS.tdClr=()=>{ if(arm("tdClr")){ S.todos=S.todos.filter(x=>!x.done); save(); } tdKeep(()=>{}); };
+ACTS.tdEdit=a=>{ const x=S.todos.find(y=>y.id===a.dataset.n); if(!x) return; TDE=x.id;
+  openSheet(`<h3>${L("Task","المهمة")}</h3><div class="fld"><label for="teT">${L("Task","المهمة")}</label><input id="teT" class="inp" dir="auto" maxlength="200" value="${esc(x.txt)}"></div>
+    <div class="fld"><label for="teD">${t("date")}</label><input id="teD" class="inp" type="date" value="${x.due}"></div><div class="fld"><label for="teN">${t("note")}</label><textarea id="teN" class="ta" dir="auto" maxlength="1000">${esc(x.note)}</textarea></div>
+    <label class="row" style="min-height:44px;font-weight:600"><input type="checkbox" id="teP" style="width:20px;height:20px" ${x.pri?"checked":""}> ❗ ${L("Important","مهم")}</label><div class="err-txt" id="teErr" role="alert"></div>
+    <button class="btn wide" style="margin-top:12px" data-act="tdSave">${t("save")}</button><button class="btn danger wide" style="margin-top:10px" data-act="tdDel">${t("remove")}</button>`,L("Task","المهمة")); };
+ACTS.tdSave=()=>{ const x=S.todos.find(y=>y.id===TDE), v=$("#teT").value.trim(); if(!v){ $("#teErr").textContent=t("needName"); return; } if(x){ x.txt=v; x.due=isKey($("#teD").value)?$("#teD").value:""; x.note=$("#teN").value.trim(); x.pri=$("#teP").checked; save(); } closeForm(); render(); };
+ACTS.tdDel=()=>{ S.todos=S.todos.filter(y=>y.id!==TDE); save(); closeForm(); render(); };
+
+/* ---------- study planner ---------- */
+const RVD=[1,3,7,16,35], SKEY="routine-study-run";      // days between reviews of a finished lecture
+let SUBJ=null, STM=25, STS="", BLK=null;                // open subject, timer minutes, timer subject, plan block being edited
+const subOf=id=>S.study.subs.find(x=>x.id===id)||null;
+let SRUN=null; try{ SRUN=JSON.parse(localStorage.getItem(SKEY)); if(!SRUN||!(SRUN.min>0)) SRUN=null; }catch(e){}   // the running timer belongs to this device only
+function srunSave(){ try{ SRUN?localStorage.setItem(SKEY,JSON.stringify(SRUN)):localStorage.removeItem(SKEY); }catch(e){} }
+const srunMs=()=>SRUN?SRUN.acc+(SRUN.start?Date.now()-SRUN.start:0):0;
+const stMin=(from,sid)=>S.study.log.reduce((n,x)=>n+(x.d>=from&&(!sid||x.s===sid)?x.m:0),0);
+const fmtMin=m=>{ const h=Math.floor(m/60), r=Math.round(m%60); return h?num(h)+L("h","س")+(r?" "+num(r)+L("m","د"):""):num(r)+" "+L("min","دقيقة"); };
+const stClock=()=>{ const s=Math.max(0,Math.ceil((SRUN.min*6e4-srunMs())/1000)); return num(Math.floor(s/60)+":"+pad(s%60)); };
+const topicsDue=()=>{ const k=ymd(todayD()); return S.study.subs.flatMap(s=>s.tp.filter(p=>p.next&&p.next<=k).map(p=>({s,p}))); };
+const blocksOn=d=>S.study.plan.filter(b=>b.d===d&&subOf(b.s)).sort((a,b)=>(a.at||"99").localeCompare(b.at||"99"));
+function srunEnd(full){
+  const r=SRUN; if(!r) return; const m=full?r.min:Math.min(r.min,Math.round(srunMs()/6e4)); SRUN=null; srunSave();
+  if(m>=1){ S.study.log.push({id:uid(),s:r.s,d:ymd(todayD()),m}); save(); toast("📚 "+L("Recorded ","اتسجّل ")+fmtMin(m)); }
+  if(TAB==="study" && !typing() && !$("#sheet").innerHTML) render();
+}
+function studyTick(){
+  if(!SRUN) return;
+  if(SRUN.start && srunMs()>=SRUN.min*6e4){ srunEnd(true); try{ navigator.vibrate&&navigator.vibrate([200,100,200]); }catch(e){}
+    try{ const c=new AudioContext(), o=c.createOscillator(), g=c.createGain(); g.gain.value=.15; o.frequency.value=740; o.connect(g); g.connect(c.destination); o.start(); o.stop(c.currentTime+.6); o.onended=()=>c.close(); }catch(e){} return; }
+  const e=$("#stClk"); if(e) e.textContent=stClock();
+}
+const dot=c=>`<i style="width:10px;height:10px;border-radius:50%;background:${c};flex:none;display:inline-block"></i>`;
+function rvRow({s,p}){ return `<div class="fitem">${dot(s.color)}<span class="nb"><b dir="auto">${esc(p.name)}</b><small>${esc(s.name)} – ${L("review","مراجعة")} ${num(p.rv+1)}/${num(RVD.length)}</small></span><button class="btn ghost" style="padding:0 12px" data-act="stRev" data-s="${s.id}" data-n="${p.id}">✓ ${L("Reviewed","راجعت")}</button></div>`; }
+RENDER.study=()=>{
+  const cur=subOf(SUBJ); if(cur) return subjectPage(cur); SUBJ=null;
+  const k=ymd(todayD()), subs=S.study.subs, wk=ymd(weekStart(todayD())), due=topicsDue(), bl=blocksOn(todayD().getDay()), wkM=stMin(wk);
+  if(!subs.length) return `<div class="card empty"><div class="e">📚</div><h2>${L("Plan your studying","نظّم مذاكرتك")}</h2><p class="muted" style="margin-bottom:14px">${L("Add your subjects and their lectures. You get a weekly plan, a focus timer, and reminders of what to review.","ضيف موادك ومحاضراتها، وهيبقى عندك جدول أسبوعي وتايمر تركيز وقايمة باللي عليك تراجعه.")}</p><button class="btn" data-act="suNew">+ ${L("Add a subject","ضيف مادة")}</button></div>`;
+  const rs=SRUN&&subOf(SRUN.s); if(!subOf(STS)) STS=subs[0].id;
+  const timer=SRUN?`<div class="card remind" style="text-align:center"><div class="muted" style="font-weight:700">${rs?dot(rs.color)+" "+esc(rs.name):""}</div><div class="big" id="stClk" style="font-size:54px;margin:10px 0 14px">${stClock()}</div>
+      <div class="row" style="flex-wrap:nowrap"><button class="btn ghost" style="flex:1" data-act="stPause">${SRUN.start?"⏸ "+L("Pause","وقّف"):"▶ "+L("Resume","كمّل")}</button><button class="btn" style="flex:1" data-act="stEnd">✓ ${L("Finish","خلصت")}</button><button class="xbtn" data-act="stX" aria-label="${t("cancel")}">${ARM==="stX"?"❗":SVG_X}</button></div></div>`
+    :`<div class="card remind"><h2>⏱️ ${L("Focus timer","تايمر التركيز")}</h2><select class="inp" style="margin:8px 0" data-sts aria-label="${L("Subject","المادة")}">${subs.map(s=>`<option value="${s.id}" ${s.id===STS?"selected":""}>${esc(s.name)}</option>`).join("")}</select>
+      <div class="row" style="flex-wrap:nowrap;gap:6px">${[25,50,90].map(m=>`<button class="chip" style="padding:0 12px" data-act="stMin" data-v="${m}" aria-pressed="${STM===m}">${num(m)}${L("m","د")}</button>`).join("")}<button class="btn" style="flex:1;padding:0 8px" data-act="stGo">▶ ${L("Start","ابدأ")}</button></div></div>`;
+  return `${timer}
+  <div class="stats3"><div class="stat"><b style="font-size:17px">${fmtMin(stMin(k))}</b><span>${t("today")}</span></div><div class="stat"><b style="font-size:17px">${fmtMin(wkM)}</b><span>${L("This week","الأسبوع ده")}</span></div><div class="stat"><b style="font-size:17px">${num(due.length)}</b><span>${L("To review","للمراجعة")}</span></div></div>
+  ${due.length?`<div class="card"><h2>🔄 ${L("Review today","راجع النهارده")}</h2>${due.map(rvRow).join("")}</div>`:""}
+  ${bl.length?`<div class="card"><h2>☀️ ${L("Today's plan","جدول النهارده")}</h2>${bl.map(b=>{ const s=subOf(b.s); return `<div class="fitem">${dot(s.color)}<span class="nb"><b>${esc(s.name)}</b><small>${b.at?num(b.at)+" – ":""}${fmtMin(b.m)}</small></span>${SRUN?"":`<button class="btn ghost" style="padding:0 12px" data-act="stGo" data-s="${s.id}" data-m="${b.m}">▶ ${L("Start","ابدأ")}</button>`}</div>`; }).join("")}</div>`:""}
+  <div class="card"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0">📚 ${L("Subjects","المواد")}</h2><button class="link" data-act="suNew">+ ${t("addBtn")}</button></div>
+    ${subs.map(s=>{ const n=s.tp.length, d=s.tp.filter(p=>p.done).length, g=s.exam?dayGap(s.exam):null;
+      return `<button class="fitem" style="width:100%;text-align:start" data-act="suOpen" data-s="${s.id}">${dot(s.color)}<span class="nb"><b>${esc(s.name)}</b><small>${num(d)}/${num(n)} ${L("lectures","محاضرة")} – ${fmtMin(stMin(wk,s.id))} ${L("this week","الأسبوع ده")}</small>
+        <span class="pbar" style="display:block;height:6px;margin-top:6px"><i style="width:${n?d/n*100:0}%;background:${s.color}"></i></span></span>${g!==null&&g>=0?`<span class="pill" style="${g<=7?"color:var(--red)":""}">📝 ${g===0?t("today"):plural(g)}</span>`:""}</button>`; }).join("")}</div>
+  <div class="card"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0">🗓️ ${L("Weekly plan","الجدول الأسبوعي")}</h2><button class="link" data-act="blNew">+ ${t("addBtn")}</button></div>
+    ${WEEK_ORDER.map(d=>{ const l=blocksOn(d); return l.length?`<div style="padding:10px 0;border-top:1px solid var(--line)"><b style="font-size:13px;color:${d===todayD().getDay()?"var(--gold)":"var(--ink-2)"}">${DOW3[S.lang][d]}</b><div class="row" style="gap:6px;margin-top:6px">${l.map(b=>{ const s=subOf(b.s); return `<button class="chip" style="display:inline-flex;align-items:center;gap:6px;font-size:13px" data-act="blEdit" data-n="${b.id}">${dot(s.color)} ${esc(s.name)}${b.at?" "+num(b.at):""} – ${fmtMin(b.m)}</button>`; }).join("")}</div></div>`:""; }).join("")||`<p class="muted" style="margin-top:6px">${L("Add which subject you study on each day.","ضيف هتذاكر إيه في كل يوم.")}</p>`}</div>
+  ${S.habits.length?`<div class="card"><h2>🔗 ${L("Count lectures in a habit","احسب المحاضرات في عادة")}</h2><p class="muted" style="font-size:13px;margin-bottom:8px">${L("Each lecture you finish adds 1 to this habit on Today.","كل محاضرة تخلصها تزوّد ١ في العادة دي في صفحة النهارده.")}</p><select class="inp" data-sthab aria-label="${L("Habit","العادة")}"><option value="">—</option>${S.habits.map(h=>`<option value="${h.id}" ${h.id===S.study.habit?"selected":""}>${h.icon} ${esc(hName(h))}</option>`).join("")}</select></div>`:""}`;
+};
+function subjectPage(s){
+  const d=s.tp.filter(p=>p.done).length, g=s.exam?dayGap(s.exam):null;
+  return `<div class="dh" style="--c:${s.color}"><div class="dh-top"><button class="icon-btn" data-act="suBack" aria-label="${t("back")}">${SVG_CHEV}</button><button class="icon-btn" data-act="suEdit" aria-label="${t("edit")}">${SVG_PEN}</button></div>
+    <h2 style="margin-top:8px">${esc(s.name)}</h2><div class="muted" style="margin-top:4px">${num(d)}/${num(s.tp.length)} ${L("lectures","محاضرة")} – ${fmtMin(stMin("0",s.id))}${g!==null&&g>=0?" – 📝 "+(g===0?t("today"):plural(g)):""}</div></div>
+  <div class="card"><h2>${L("Lectures","المحاضرات")}</h2>${s.tp.map(p=>`<div class="fitem"><button class="tck ${p.done?"on":""}" data-act="tpTick" data-n="${p.id}" aria-pressed="${!!p.done}" aria-label="${esc(p.name)}">${p.done?SVG_CHECK:""}</button><span class="nb"><b dir="auto" style="white-space:normal">${esc(p.name)}</b>${p.done?`<small>${p.next?"🔄 "+L("Review","مراجعة")+" "+num(p.rv+1)+"/"+num(RVD.length)+": "+relDay(p.next):"⭐ "+L("All reviews done","خلصت كل المراجعات")}</small>`:""}</span>
+      ${p.next&&p.next<=ymd(todayD())?`<button class="btn ghost" style="padding:0 12px" data-act="stRev" data-s="${s.id}" data-n="${p.id}">✓ ${L("Reviewed","راجعت")}</button>`:""}<button class="xbtn" data-act="tpDel" data-n="${p.id}" aria-label="${t("remove")}">${ARM==="tp"+p.id?"❗":SVG_X}</button></div>`).join("")||`<p class="muted">${L("No lectures yet.","مفيش محاضرات لسه.")}</p>`}
+    <div class="vw" style="margin-top:12px"><textarea id="tpTxt" class="ta" dir="auto" style="min-height:92px" placeholder="${L("Lecture names, one per line","أسماء المحاضرات، كل واحدة في سطر")}" aria-label="${L("Lectures","المحاضرات")}"></textarea>${micFor("tpTxt")}</div><button class="btn wide" style="margin-top:8px" data-act="tpAdd">+ ${t("addBtn")}</button></div>
+  <p class="muted" style="font-size:13px;margin:0 6px">${L("When you finish a lecture, it comes back for review after 1, 3, 7, 16 and 35 days.","لما تخلص محاضرة، بترجعلك للمراجعة على فترات بتطول: يوم، وبعدها ٣ و٧ و١٦ و٣٥ يوم.")}</p>`;
+}
+let SUF=null;
+function subSheet(){ const f=SUF; openSheet(`<h3>${L("Subject","المادة")}</h3><div class="fld"><label for="suN">${t("name")}</label><input id="suN" class="inp" dir="auto" maxlength="40" value="${esc(f.name)}"></div>
+  <div class="fld"><label for="suX">${L("Exam date (optional)","ميعاد الامتحان (اختياري)")}</label><input id="suX" class="inp" type="date" value="${f.exam}"></div>
+  <div class="fld"><span class="lbl">${t("color")}</span><div class="dots">${PALETTE.map(c=>`<button data-act="suCol" data-v="${c}" aria-pressed="${f.color===c}" aria-label="${c}"><i style="--c:${c}"></i></button>`).join("")}</div></div><div class="err-txt" id="suErr" role="alert"></div>
+  <button class="btn wide" style="margin-top:12px" data-act="suSave">${t("save")}</button>${f.id?`<button class="btn danger wide ${ARM==="suDel"?"armed":""}" style="margin-top:10px" data-act="suDel">${ARM==="suDel"?t("tapAgain"):L("Remove subject and its lectures","امسح المادة ومحاضراتها")}</button>`:""}`,L("Subject","المادة")); }
+const readSub=()=>{ SUF.name=$("#suN").value; SUF.exam=$("#suX").value; };
+ACTS.suNew=()=>{ SUF={id:null,name:"",exam:"",color:PALETTE[S.study.subs.length%8]}; subSheet(); }; ACTS.suEdit=()=>{ SUF={...subOf(SUBJ)}; subSheet(); };
+ACTS.suCol=a=>{ readSub(); SUF.color=a.dataset.v; subSheet(); };
+ACTS.suSave=()=>{ readSub(); const n=SUF.name.trim(); if(!n){ $("#suErr").textContent=t("needName"); return; } const v={name:n,exam:isKey(SUF.exam)?SUF.exam:"",color:SUF.color}; let s=subOf(SUF.id); if(s) Object.assign(s,v); else { s={id:uid(),tp:[],...v}; S.study.subs.push(s); SUBJ=s.id; } save(); closeForm(); render(); };
+ACTS.suDel=()=>{ readSub(); if(!arm("suDel")){ subSheet(); return; } const id=SUF.id; S.study.subs=S.study.subs.filter(s=>s.id!==id); S.study.plan=S.study.plan.filter(b=>b.s!==id); SUBJ=null; save(); closeForm(); render(); };
+ACTS.suOpen=a=>{ SUBJ=a.dataset.s; ANIM=true; render(); window.scrollTo({top:0}); }; ACTS.suBack=()=>{ SUBJ=null; ANIM=true; render(); };
+ACTS.tpAdd=()=>{ const s=subOf(SUBJ), l=$("#tpTxt").value.split("\n").map(x=>x.trim().slice(0,80)).filter(Boolean).slice(0,100); if(!s||!l.length) return; for(const n of l) s.tp.push({id:uid(),name:n,done:"",rv:0,next:"",hb:false}); save(); render(); };
+ACTS.tpTick=a=>{ const s=subOf(SUBJ), p=s&&s.tp.find(x=>x.id===a.dataset.n), h=S.habits.find(x=>x.id===S.study.habit); if(!p) return;
+  const add=(k,n)=>{ if(h) setVal(h,k,h.type==="num"?Math.max(0,hVal(h,k)+n):n>0?1:hVal(h,k)); };
+  if(p.done){ if(p.hb) add(p.done,-1); p.done=""; p.rv=0; p.next=""; p.hb=false; } else { p.done=ymd(todayD()); p.rv=0; p.next=inDays(RVD[0]); p.hb=!!h; add(p.done,1); toast("✓ "+p.name.slice(0,30)+(h?" – "+hName(h)+(h.type==="num"?" +"+num(1):" ✓"):"")); }
+  buzz(); save(); render(); };
+ACTS.tpDel=a=>{ const s=subOf(SUBJ); if(!s) return; if(arm("tp"+a.dataset.n)){ s.tp=s.tp.filter(x=>x.id!==a.dataset.n); save(); } render(); };
+ACTS.stRev=a=>{ const s=subOf(a.dataset.s), p=s&&s.tp.find(x=>x.id===a.dataset.n); if(!p) return; p.rv++; p.next=p.rv<RVD.length?inDays(RVD[p.rv]):""; buzz(); save(); render(); toast(p.next?L("Next review: ","المراجعة الجاية: ")+relDay(p.next):"⭐ "+L("All reviews done","خلصت كل المراجعات")); };
+ACTS.stMin=a=>{ STM=Number(a.dataset.v); render(); };
+ACTS.stGo=a=>{ if(SRUN) return; SRUN={s:a.dataset.s||STS,min:Number(a.dataset.m)||STM,acc:0,start:Date.now()}; srunSave(); buzz(); render(); window.scrollTo({top:0}); };
+ACTS.stPause=()=>{ if(!SRUN) return; if(SRUN.start){ SRUN.acc=srunMs(); SRUN.start=0; } else SRUN.start=Date.now(); srunSave(); render(); };
+ACTS.stEnd=()=>{ srunEnd(false); render(); }; ACTS.stX=()=>{ if(arm("stX")){ SRUN=null; srunSave(); } render(); };
+function blockSheet(){ const f=BLK; openSheet(`<h3>${L("Study session","جلسة مذاكرة")}</h3><div class="fld"><label for="blS">${L("Subject","المادة")}</label><select id="blS" class="inp">${S.study.subs.map(s=>`<option value="${s.id}" ${s.id===f.s?"selected":""}>${esc(s.name)}</option>`).join("")}</select></div>
+  <div class="fld"><span class="lbl">${f.id?L("Day","اليوم"):L("Days","الأيام")}</span><div class="days">${WEEK_ORDER.map(d=>`<button data-act="blDay" data-v="${d}" aria-pressed="${f.ds.includes(d)}">${DOW3[S.lang][d]}</button>`).join("")}</div></div>
+  <div class="row" style="flex-wrap:nowrap;align-items:flex-start"><div class="fld" style="flex:1"><label for="blA">${L("Time (optional)","الساعة (اختياري)")}</label><input id="blA" class="inp" type="time" value="${f.at}"></div><div class="fld" style="flex:1"><label for="blM">${L("Minutes","الدقايق")}</label><input id="blM" class="inp tnum" inputmode="numeric" value="${esc(f.m)}"></div></div>
+  <div class="err-txt" id="blErr" role="alert"></div><button class="btn wide" style="margin-top:12px" data-act="blSave">${t("save")}</button>${f.id?`<button class="btn danger wide" style="margin-top:10px" data-act="blDel">${t("remove")}</button>`:""}`,L("Study session","جلسة مذاكرة")); }
+const readBlk=()=>{ BLK.s=$("#blS").value; BLK.at=$("#blA").value; BLK.m=$("#blM").value; };
+ACTS.blNew=()=>{ BLK={id:null,s:S.study.subs[0].id,ds:[todayD().getDay()],at:"",m:60}; blockSheet(); };
+ACTS.blEdit=a=>{ const b=S.study.plan.find(x=>x.id===a.dataset.n); if(b){ BLK={...b,ds:[b.d]}; blockSheet(); } };
+ACTS.blDay=a=>{ readBlk(); const d=Number(a.dataset.v); if(BLK.id) BLK.ds=[d]; else { const i=BLK.ds.indexOf(d); i>=0?BLK.ds.splice(i,1):BLK.ds.push(d); } blockSheet(); };
+ACTS.blSave=()=>{ readBlk(); const m=Math.round(toNum(BLK.m)||0); if(!BLK.ds.length){ $("#blErr").textContent=t("needDay"); return; } if(m<5||m>720){ $("#blErr").textContent=L("Use 5 to 720 minutes.","اكتب من ٥ لـ ٧٢٠ دقيقة."); return; }
+  const v={s:BLK.s,at:BLK.at,m}, b=S.study.plan.find(x=>x.id===BLK.id); if(b) Object.assign(b,v,{d:BLK.ds[0]}); else for(const d of BLK.ds) S.study.plan.push({id:uid(),...v,d}); save(); closeForm(); render(); };
+ACTS.blDel=()=>{ S.study.plan=S.study.plan.filter(x=>x.id!==BLK.id); save(); closeForm(); render(); };
+
+/* ---------- daily muhasaba ---------- */
+// [group id, Arabic, English, [[item id, Arabic, English, points]]]; idea: the daily muhasaba page on amgadsamir.com
+const MDEF=[
+ ["fajr","الفجر","Fajr",[["f1","أذكار الاستيقاظ","Waking-up adhkar",2],["f2","السنة القبلية","Sunnah before",2],["f3","الجماعة الأولى","First congregation",2],["f4","أذكار بعد الصلاة","Adhkar after prayer",2],["f5","أذكار الصباح","Morning adhkar",2],["f6","الضحى ٤ ركعات","Duha, 4 rak'at",2]]],
+ ["dhuhr","الظهر","Dhuhr",[["d1","السنة القبلية ٤ ركعات","Sunnah before, 4 rak'at",2],["d2","الجماعة الأولى","First congregation",2],["d3","أذكار بعد الصلاة","Adhkar after prayer",2],["d4","السنة البعدية","Sunnah after",2]]],
+ ["asr","العصر","Asr",[["a1","الجماعة الأولى","First congregation",2],["a2","أذكار بعد الصلاة","Adhkar after prayer",2],["a3","أذكار المساء","Evening adhkar",2]]],
+ ["maghrib","المغرب","Maghrib",[["m1","الجماعة الأولى","First congregation",2],["m2","أذكار بعد الصلاة","Adhkar after prayer",2],["m3","السنة البعدية","Sunnah after",2]]],
+ ["isha","العشاء","Isha",[["i1","الجماعة الأولى","First congregation",2],["i2","أذكار بعد الصلاة","Adhkar after prayer",2],["i3","السنة البعدية","Sunnah after",2]]],
+ ["qiyam","قيام الليل والوتر","Night prayer and Witr",[["q1","ركعتان قيام ليل","2 rak'at of qiyam",4],["q2","الورد (ربعين)","Wird (2 quarters)",4],["q3","الوتر","Witr",1]]],
+ ["quran","القرآن والصيام","Quran and fasting",[["k1","حفظ نصف صفحة","Memorise half a page",2],["k2","قراءة ستة أرباع","Read 6 quarters",2]]],
+ ["misc","أذكار متنوعة","Everyday adhkar",[["x1","الخلاء","Restroom",2],["x2","لبس الثوب وخلعه","Dressing and undressing",2],["x3","الوضوء","Wudu",2],["x4","دخول المنزل والخروج","Entering and leaving home",2],["x5","دخول المسجد والخروج","Entering and leaving the mosque",2],["x6","المشي إلى المسجد","Walking to the mosque",2],["x7","الأكل والشرب","Eating and drinking",2],["x8","الركوب","Riding",2],["x9","قبل النوم","Before sleep",2]]]
+];
+const MNAME={}; for(const g of MDEF) for(const i of g[3]) MNAME[i[0]]=i;
+const mhsDefault=()=>MDEF.flatMap(g=>g[3].map(i=>({id:i[0],g:g[0],name:"",p:i[3],txt:""})));
+const mName=i=>i.name||(MNAME[i.id]?L(MNAME[i.id][2],MNAME[i.id][1]):"—");
+function ensureMhs(s){
+  const m=s.mhs&&typeof s.mhs==="object"?s.mhs:{}, gs=MDEF.map(g=>g[0]), log={};
+  const items=Array.isArray(m.items)?m.items.filter(okId).map(i=>({id:i.id,g:gs.includes(i.g)?i.g:"misc",name:String(i.name||"").slice(0,40),p:Math.min(100,Math.max(1,parseInt(i.p)||1)),txt:String(i.txt||"").slice(0,3000)})):mhsDefault();
+  if(m.log&&typeof m.log==="object") for(const k in m.log) if(isKey(k)&&Array.isArray(m.log[k])&&m.log[k].length) log[k]=m.log[k].map(String);
+  s.mhs={items,log,ed:!!m.ed};
+}
+function mhsPct(k){ const on=S.mhs.log[k]||[]; let a=0,b=0; for(const i of S.mhs.items){ b+=i.p; if(on.includes(i.id)) a+=i.p; } return {a,b,p:b?Math.round(a/b*100):0}; }
+let MED=false, MIT=null;
+RENDER.mhs=()=>{
+  const k=selKey(), on=S.mhs.log[k]||[], r=mhsPct(k), col=p=>p>=80?"var(--green)":p>=40?"var(--gold)":"var(--red)";
+  return `${dayNav()}
+  <div class="card"><div class="row" style="flex-wrap:nowrap"><h2 style="flex:1;margin:0">${L("Total progress","إجمالي التقدم")}</h2><span class="muted tnum" style="font-size:13px">${num(r.a)} / ${num(r.b)}</span><b class="tnum" id="mPct" style="font-size:22px;color:${col(r.p)}">${num(r.p+"%")}</b></div>
+    <div class="pbar" style="margin-top:10px"><i style="width:${r.p}%;background:${col(r.p)}"></i></div>
+    <div class="mwk">${[6,5,4,3,2,1,0].map(i=>{ const d=addDays(todayD(),-i), p=mhsPct(ymd(d)).p; return `<button data-act="pickDay" data-off="${-i}" aria-pressed="${ymd(d)===k}" aria-label="${fmtDate(d)}: ${num(p+"%")}"><span class="mb"><i style="height:${p}%;background:${col(p)}"></i></span>${DOW1[S.lang][d.getDay()]}</button>`; }).join("")}</div></div>
+  ${MDEF.map(g=>{ const l=S.mhs.items.filter(i=>i.g===g[0]); if(!l.length&&!MED) return "";
+    return `<div class="card" style="padding:14px"><h2>${L(g[2],g[1])}</h2><div class="mgr">${l.map(i=>{ const d=on.includes(i.id);
+      return `<div class="mt ${d&&!MED?"on":""} ${MED?"ed":""}"><button data-act="${MED?"mhEdit":"mhTick"}" data-n="${i.id}" ${MED?"":`aria-pressed="${d}"`}><span>${esc(mName(i))}</span><em>${MED?SVG_PEN:d?SVG_CHECK:num(i.p)}</em></button>${i.txt&&!MED?`<button class="mq" data-act="mhTxt" data-n="${i.id}" aria-label="${L("Read","اقرا")}: ${esc(mName(i))}">${L("?","؟")}</button>`:""}</div>`; }).join("")}${MED?`<div class="mt ed"><button data-act="mhNew" data-g="${g[0]}" aria-label="${t("addBtn")}">${SVG_PLUS}</button></div>`:""}</div></div>`; }).join("")}
+  <button class="btn ghost wide" data-act="mhMode">${MED?"✓ "+t("done"):"✏️ "+L("Edit the items","عدّل البنود")}</button>
+  ${MED?`<button class="btn danger wide ${ARM==="mhReset"?"armed":""}" style="margin-top:10px" data-act="mhReset">${ARM==="mhReset"?t("tapAgain"):L("Back to the original list","ارجع للقايمة الأصلية")}</button>`:`<p class="muted" style="font-size:12px;text-align:center;margin-top:12px">${L("Idea from","الفكرة من")} <a href="https://amgadsamir.com" target="_blank" rel="noopener noreferrer" style="color:var(--gold)">${L("Sheikh Amgad Samir's website","موقع الشيخ أمجد سمير")}</a></p>`}`;
+};
+ACTS.mhTick=a=>{ const k=selKey(), n=a.dataset.n, l=S.mhs.log[k]||[]; S.mhs.log[k]=l.includes(n)?l.filter(x=>x!==n):l.concat(n); if(!S.mhs.log[k].length) delete S.mhs.log[k]; buzz(); save(); render(); if(mhsPct(k).p===100) toast("🎉 "+L("100% – may Allah accept it","١٠٠٪ – تقبّل الله")); };
+ACTS.mhMode=()=>{ MED=!MED; render(); window.scrollTo({top:0}); };
+ACTS.mhTxt=a=>{ const i=S.mhs.items.find(x=>x.id===a.dataset.n); if(i) openSheet(`<h3>${esc(mName(i))}</h3><p dir="auto" style="white-space:pre-line;font-size:18px;line-height:2;margin:0 0 16px">${esc(i.txt)}</p><button class="btn ghost wide" data-act="fClose">${t("done")}</button>`,mName(i)); };
+function mhSheet(){ const i=MIT; openSheet(`<h3>${i.id?L("Edit item","عدّل البند"):L("New item","بند جديد")}</h3><div class="fld"><label for="mhN">${t("name")}</label><input id="mhN" class="inp" dir="auto" maxlength="40" value="${esc(i.id?mName(i):"")}"></div>
+  <div class="fld"><label for="mhP">${L("Points","الدرجات")}</label><input id="mhP" class="inp tnum" inputmode="numeric" value="${i.p}"></div>
+  <div class="fld"><label for="mhT">${L("Text to read (optional), such as the dhikr","نص تقراه (اختياري)، زي الذكر نفسه")}</label><textarea id="mhT" class="ta" dir="auto" style="min-height:110px" maxlength="3000">${esc(i.txt)}</textarea></div><div class="err-txt" id="mhErr" role="alert"></div>
+  <button class="btn wide" style="margin-top:12px" data-act="mhSave">${t("save")}</button>${i.id?`<button class="btn danger wide" style="margin-top:10px" data-act="mhDel">${t("remove")}</button>`:""}`,L("Item","البند")); }
+ACTS.mhNew=a=>{ MIT={id:null,g:a.dataset.g,name:"",p:2,txt:""}; mhSheet(); };
+ACTS.mhEdit=a=>{ const i=S.mhs.items.find(x=>x.id===a.dataset.n); if(i){ MIT={...i}; mhSheet(); } };
+ACTS.mhSave=()=>{ const n=$("#mhN").value.trim(), p=Math.round(toNum($("#mhP").value)||0), x=$("#mhT").value.trim(); if(!n){ $("#mhErr").textContent=t("needName"); return; } if(p<1||p>100){ $("#mhErr").textContent=L("Points go from 1 to 100.","الدرجات من ١ لـ ١٠٠."); return; }
+  const i=S.mhs.items.find(y=>y.id===MIT.id); if(i){ if(n!==mName(i)) i.name=n; i.p=p; i.txt=x; } else S.mhs.items.push({id:uid(),g:MIT.g,name:n,p,txt:x}); S.mhs.ed=true; save(); closeForm(); render(); };
+ACTS.mhDel=()=>{ S.mhs.items=S.mhs.items.filter(x=>x.id!==MIT.id); S.mhs.ed=true; save(); closeForm(); render(); };
+ACTS.mhReset=()=>{ if(arm("mhReset")){ S.mhs.items=mhsDefault(); S.mhs.ed=false; MED=false; save(); } render(); };
+
+/* ---------- today: tasks and studying at a glance ---------- */
+function todayExtras(){
+  if(DAY!==0) return ""; const k=ymd(todayD()), l=secOn("todo")?tdOpen().filter(x=>x.due&&x.due<=k):[], rv=secOn("study")?topicsDue().length:0, bl=secOn("study")?blocksOn(todayD().getDay()):[], mh=secOn("mhs");
+  const go=(v,x)=>`<button class="fitem" style="width:100%;text-align:start;min-height:48px" data-act="goTab" data-v="${v}"><span class="nb">${x}</span><span style="color:var(--ink-3)">${SVG_CHEVR.replace("<svg",'<svg width="18" height="18"')}</span></button>`;
+  return l.length||rv||bl.length||mh?`<div class="card" id="tdToday"><h2>🗒️ ${L("Your day","يومك")}</h2>${l.slice(0,5).map(tdRow).join("")}${l.length>5?go("todo",L(`${l.length-5} more`,`${num(l.length-5)} كمان`)):""}
+    ${mh?go("mhs","🌙 "+L("Muhasaba","المحاسبة")+` <b class="tnum" style="display:inline">${num(mhsPct(k).p+"%")}</b>`):""}${bl.length?go("study","📚 "+bl.map(b=>esc(subOf(b.s).name)).join(L(", ","، "))):""}${rv?go("study","🔄 "+L(`${rv} to review`,`${num(rv)} للمراجعة`)):""}</div>`:"";
+}
+document.addEventListener("change",e=>{ const m=q=>e.target.matches&&e.target.matches(q), v=e.target.value;
+  if(m("[data-tddate]")) tdKeep(()=>{ TDN.due=isKey(v)?v:""; });
+  else if(m("[data-nf]")){ const n=S.notes.find(x=>x.id===NOTE); if(n){ n.f=v; save(); } }
+  else if(m("[data-sts]")) STS=v;
+  else if(m("[data-sthab]")){ S.study.habit=v; save(); }
+  else if(m("[data-pvacc]")){ const st=pvState(e.target.dataset.pvacc); if(st) st.acc=v; S.money.lastAcc=v; saveLocal(); }
+});
+document.addEventListener("keydown",e=>{ if(e.key==="Enter" && e.target.id==="tdTxt" && !e.isComposing){ e.preventDefault(); ACTS.tdAdd(); } });
+
+/* =========================================================
    6) EVENTS
    ========================================================= */
 document.addEventListener("click",e=>{
   const tb=e.target.closest("[data-tab]");
-  if(tb){ if(tb.dataset.tab!==TAB || DETAIL){ DETAIL=null; TAB=tb.dataset.tab; S.tab=TAB; saveLocal(); /* not an edit: must not make this copy "newest" */ ANIM=true; render(); window.scrollTo({top:0}); } return; }
+  if(tb){ if(tb.dataset.tab!==TAB || DETAIL || NOTE || SUBJ){ DETAIL=null; SUBJ=null; closeNote(); TAB=tb.dataset.tab; S.tab=TAB; saveLocal(); /* not an edit: must not make this copy "newest" */ ANIM=true; render(); window.scrollTo({top:0}); } return; }
   const a=e.target.closest("[data-act]"); if(!a) return;
   if(a.classList.contains("scrim") && e.target!==a) return; // tap inside the sheet, not the backdrop
   if(a.disabled) return;
+  if(Object.hasOwn(ACTS,a.dataset.act)){ ACTS[a.dataset.act](a); return; }
   const act=a.dataset.act, id=a.dataset.id, key=selKey();
   const h=id ? S.habits.find(x=>x.id===id) : null;
   if(id && !h && act!=="fClose"){ toast("⚠️ "+t("saveFail"),"err"); return; }
@@ -2762,10 +3327,9 @@ document.addEventListener("click",e=>{
     case "filter": FILTER=a.dataset.f; render(); break;
     case "tog": { const was=isDone(h,key); setVal(h,key,was?0:1); buzz(); save(); render(); toast(hName(h)+" — "+t(was?"unmarked":"marked")); break; }
     case "inc": {
-      const v=hVal(h,key);
-      if(!h.open&&v>=h.goal){ toast(t("goalHit")); return; }
-      const nv=h.open?v+(h.step||1):Math.min(h.goal,v+(h.step||1)); setVal(h,key,nv); buzz(); save(); render();
-      if(h.open?v===0:nv>=h.goal) toast(hName(h)+" — "+t("marked"));
+      const v=hVal(h,key), nv=v+(h.step||1); setVal(h,key,nv); buzz(); save(); render();   // may go past the goal
+      if(h.open?v===0:v<h.goal&&nv>=h.goal) toast(hName(h)+" — "+t("marked"));
+      else if(!h.open&&nv>h.goal) toast("🔥 "+hName(h)+": +"+num(nv-h.goal)+" "+L("over your goal","فوق الهدف"));
       break;
     }
     case "dec": setVal(h,key,Math.max(0,hVal(h,key)-(h.step||1))); buzz(); save(); render(); break;
@@ -3009,10 +3573,6 @@ document.addEventListener("keydown",e=>{
   if(!FORM) return;
   if(e.key==="Enter" && e.target.classList.contains("inp")){ e.preventDefault(); saveForm(); }
 });
-$("#langBtn").addEventListener("click",()=>{ S.lang = S.lang==="en"?"ar":"en"; save(); render(); });
-$("#themeBtn").addEventListener("click",()=>{
-  S.theme = {auto:"dark",dark:"light",light:"auto"}[S.theme]; save(); applyTheme(); toast($("#themeBtn").getAttribute("aria-label"));
-});
 if(mq && mq.addEventListener) mq.addEventListener("change",()=>{ if(S.theme==="auto") applyTheme(); });
 
 /* =========================================================
@@ -3022,6 +3582,7 @@ load();
 TAB=S.tab;
 render();
 setInterval(tick,500);
+setInterval(studyTick,1000); setInterval(runRecs,5000);
 function chartIdx(el,clientX){ const c=CH[el.dataset.ch], r=el.querySelector("svg").getBoundingClientRect(); const x=(clientX-r.left)/r.width*c.W;
   let bi=0,bd=1e9; c.X.forEach((v,i)=>{ const d=Math.abs(v-x); if(d<bd){bd=d;bi=i;} }); return bi; }
 document.addEventListener("pointermove",e=>{ const el=e.target.closest&&e.target.closest(".chart"); if(el && CH[el.dataset.ch]) chartHover(el,chartIdx(el,e.clientX)); });
