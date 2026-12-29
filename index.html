@@ -594,7 +594,7 @@ coachTxt:"Tell the coach your goal and schedule — it designs a full split you 
     gMuscle:"Build muscle",gStrength:"Get stronger",gFat:"Lose fat",gFit:"General fitness",gRecomp:"Body recomposition",
     lBeg:"Beginner",lInt:"Intermediate",lAdv:"Advanced",eGym:"Full gym",eDb:"Dumbbells only",eBody:"Bodyweight / home",
     extraQ:"Anything else? (injuries, focus, weak points…)",extraPh:"e.g. I want bigger shoulders, lower back is sensitive",
-    design:"Design my plan",thinking:"Coach is thinking… this can take up to a minute.",stop:"Stop",tryAgain:"Try again",
+    design:"Design my plan",thinking:"Coach is thinking… this can take a minute or two.",stop:"Stop",tryAgain:"Try again",
     newPlan:"Change answers",saveRoutines:"Save {n} routine{s}",savedRoutines:"{n} routine{s} saved",pickOne:"Tick at least one routine.",
     target:"Target",askCoach:"Ask coach to adjust",askPh:"e.g. make it 45 minutes · swap barbell for dumbbells · knee pain",
     askBtn:"Adjust",adjusted:"Coach updated the routine — review, then Save.",needAsk:"Tell the coach what to change.",
@@ -704,7 +704,7 @@ coachTxt:"قول للمدرب هدفك ومواعيدك — وهو يعملك س
     gMuscle:"تضخيم",gStrength:"قوة",gFat:"تنشيف",gFit:"لياقة عامة",gRecomp:"ريكومب (عضل أكتر ودهون أقل)",
     lBeg:"مبتدئ",lInt:"متوسط",lAdv:"متقدم",eGym:"جيم كامل",eDb:"دمبلز بس",eBody:"وزن الجسم / البيت",
     extraQ:"حاجة تانية؟ (إصابات، تركيز، نقط ضعف…)",extraPh:"مثلاً: عايز أكبّر الكتف، وضهري التحتاني حساس",
-    design:"صمّم البرنامج",thinking:"المدرب بيفكّر… ممكن ياخد لحد دقيقة.",stop:"وقّف",tryAgain:"جرّب تاني",
+    design:"صمّم البرنامج",thinking:"المدرب بيفكّر… ممكن ياخد دقيقة أو اتنين.",stop:"وقّف",tryAgain:"جرّب تاني",
     newPlan:"غيّر الإجابات",saveRoutines:"احفظ {n} روتين",savedRoutines:"اتحفظ {n} روتين",pickOne:"علّم على روتين واحد على الأقل.",
     target:"المطلوب",askCoach:"اطلب من المدرب يعدّل",askPh:"مثلاً: خليه ٤٥ دقيقة · بدّل البار بدمبل · ركبتي بتوجعني",
     askBtn:"عدّل",adjusted:"المدرب عدّل الروتين — راجعه وبعدين احفظ.",needAsk:"قول للمدرب عايز تغيّر إيه.",
@@ -1511,12 +1511,22 @@ const GKEY="routine-gemini-key", GAPI="https://generativelanguage.googleapis.com
 const getKey=()=>{ try{ return localStorage.getItem(GKEY)||""; }catch(e){ return ""; } };
 let GMODELS=null;   // models to try, best first
 // remembered on this device so AI starts at once: model list, models to avoid for now, and how long the last answer took
-const GCACHE="routine-gemini-cache"; let AIC={}; try{ AIC=JSON.parse(localStorage.getItem(GCACHE))||{}; }catch(e){}
+const GCACHE="routine-gemini-cache2"; try{ localStorage.removeItem("routine-gemini-cache"); }catch(e){} let AIC={}; try{ AIC=JSON.parse(localStorage.getItem(GCACHE))||{}; }catch(e){}
 function aicSave(){ try{ localStorage.setItem(GCACHE,JSON.stringify(AIC)); }catch(e){} }
 function setModels(ids){ GMODELS=ids; AIC.ids=ids; AIC.t=Date.now(); aicSave(); }
-const HEDGE=10000;  // ms to wait for a quick answer before also asking the next model
-async function gFetch(path,key,signal,body){
-  const ctl=new AbortController(), stop=()=>ctl.abort(), tm=setTimeout(stop,90000);
+// Which model to ask first, and how many ms to wait before asking the next one too. Speed varies a lot from minute to minute, so the first answer wins
+const JOBS={text:{o:["lite","helium","flash","lite2"],h:2500},voice:{o:["lite","helium","flash","lite2"],h:4000},photo:{o:["helium","lite","flash","lite2"],h:4000},
+  deep:{o:["helium","flash","lite","lite2"],h:75000}};      // plans, coaches and timetables: think it through, no rush
+const gKind=m=>/helium/.test(m)?"helium":!/lite/.test(m)?"flash":m===(GMODELS||[]).find(x=>/lite/.test(x))?"lite":"lite2";
+let WARM=0;
+function aiWarm(){      // open the connection to Google while the person is still typing
+  const k=getKey(); if(!k||Date.now()-WARM<8000) return; WARM=Date.now();
+  const o=$("#gPre"); if(o) o.remove(); const l=document.createElement("link"); l.id="gPre"; l.rel="preconnect"; l.crossOrigin="anonymous"; l.href=new URL(GAPI).origin; document.head.append(l);
+  if(!GMODELS&&!AIC.ids) loadModels(k).then(ids=>{ if(getKey()===k&&!GMODELS) setModels(ids); },()=>{});
+}
+for(const ev of ["focusin","input","change"]) document.addEventListener(ev,e=>{ const x=e.target; if(x&&x.matches&&x.matches("#maiTxt,#faiTxt,#saiTxt,input[type=file]")) aiWarm(); });
+async function gFetch(path,key,signal,body,ms=90000){
+  const ctl=new AbortController(), stop=()=>ctl.abort(), tm=setTimeout(stop,ms);
   if(signal){ if(signal.aborted) stop(); else signal.addEventListener("abort",stop); }
   try{
     const res=await fetch(GAPI+path,{method:body?"POST":"GET",headers:{"x-goog-api-key":key,...(body?{"content-type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,signal:ctl.signal,cache:"no-store",referrerPolicy:"strict-origin-when-cross-origin"});
@@ -1530,13 +1540,12 @@ async function gFetch(path,key,signal,body){
     throw {code:ctl.signal.aborted?"timeout":"offline"};
   }finally{ clearTimeout(tm); if(signal) signal.removeEventListener("abort",stop); }
 }
-// Ask Google which models this key has: newest stable Flash first, then Flash-Lite as a fallback
+// Ask Google which models this key has: Helium, the newest two Flash-Lite and the newest Flash
 async function loadModels(key,signal){
   const d=await gFetch("models?pageSize=1000",key,signal);
-  const l=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>String(m.name).match(/^models\/(gemini-([\d.]+)-flash(-lite)?)$/)).filter(Boolean)
-    .map(m=>({id:m[1],v:parseFloat(m[2]),lite:!!m[3]})).sort((a,b)=>b.v-a.v);
-  const f=l.filter(m=>!m.lite).slice(0,2), q=l.filter(m=>m.lite).slice(0,2);
-  const ids=[f[0],q[0],f[1],q[1]].filter(Boolean).map(m=>m.id);
+  const l=(d.models||[]).filter(m=>(m.supportedGenerationMethods||[]).includes("generateContent")).map(m=>String(m.name).match(/^models\/(gemini-(?:helium|([\d.]+)-flash(-lite)?))$/)).filter(Boolean)
+    .map(m=>({id:m[1],v:parseFloat(m[2])||0,lite:!!m[3]})).sort((a,b)=>b.v-a.v);
+  const ids=[...l.filter(m=>!m.v),...l.filter(m=>m.lite).slice(0,2),...l.filter(m=>m.v&&!m.lite).slice(0,1)].map(m=>m.id);
   if(!ids.length) throw {code:"no_model"};
   return ids;
 }
@@ -1549,26 +1558,27 @@ async function geminiJson(prompt,o={}){
     if(Array.isArray(AIC.ids) && AIC.ids.length){ GMODELS=AIC.ids; if(Date.now()-(AIC.t||0)>864e5) loadModels(key).then(ids=>{ if(getKey()===key) setModels(ids); },()=>{}); }
     else setModels(await loadModels(key,o.signal));
   }
-  const now=Date.now(), cool=AIC.cool=AIC.cool||{}, off=m=>Math.max(0,(cool[m]||0)-now), list=GMODELS.slice().sort((a,b)=>off(a)-off(b)), t0=performance.now();
-  let res; try{ res=await firstAnswer(list,(m,sig)=>askModel(m,key,parts,sig,o.deep),o.deep?0:HEDGE,o.signal); }
-  catch(e){ if(e&&e.code==="no_model" && !o.again){ GMODELS=null; AIC.ids=null; return geminiJson(prompt,{...o,again:true}); } aicSave(); throw e; }
+  const now=Date.now(), cool=AIC.cool=AIC.cool||{}, off=m=>Math.max(0,(cool[m]||0)-now), job=o.deep?"deep":(o.images||[]).some(x=>/^audio/.test(x.type))?"voice":(o.images||[]).length?"photo":"text", J=JOBS[job], rank=m=>J.o.indexOf(gKind(m)), list=GMODELS.slice().sort((a,b)=>off(a)-off(b)||rank(a)-rank(b)), t0=performance.now(), why=[];
+  const note=m=>{ AIC.log=[{job,m,ms:Math.round(performance.now()-t0),why:why.join(", ")},...(AIC.log||[])].slice(0,6); };
+  let res; try{ res=await firstAnswer(list,(m,sig)=>askModel(m,key,parts,sig,o.deep).catch(e=>{ if(e.code!=="cancelled"&&!sig.aborted) why.push(m.replace("gemini-","")+" "+e.code); throw e; }),J.h,o.signal); }
+  catch(e){ if(e&&e.code==="no_model" && !o.again){ GMODELS=null; AIC.ids=null; return geminiJson(prompt,{...o,again:true}); } if(!(e&&e.code==="cancelled")) note("✕"); aicSave(); throw e; }
   if(res.m!==list[0]) cool[list[0]]=Math.max(cool[list[0]]||0,Date.now()+3e5);     // too slow just now: start with the other one for 5 minutes
-  AIC.ms=Math.round(performance.now()-t0); AIC.m=res.m; aicSave();
+  note(res.m); aicSave();
   const d=res.d, c=(d.candidates||[])[0];
   if(!c || (d.promptFeedback&&d.promptFeedback.blockReason) || /SAFETY|PROHIBITED|BLOCKLIST|SPII/.test(c.finishReason||"")) throw {code:"refused"};
   const txt=((c.content&&c.content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||"").join("").trim().replace(/^```(?:json)?\s*|\s*```$/g,"");
   try{ return JSON.parse(txt); }catch(e){ throw {code:"invalid_json"}; }
 }
-// Short jobs (voice, food, spending, photos) need little reasoning; Flash thinks at "medium" unless told otherwise. Flash-Lite already defaults to minimal
+// Short jobs (voice, food, spending, photos) need little reasoning, but Helium thinks at "high" and Flash at "medium" unless told otherwise. Flash-Lite already defaults to minimal
 async function askModel(m,key,parts,signal,deep){
-  const v=parseFloat(m.slice(7)), think=deep||m.endsWith("-lite")||(AIC.plain||{})[m]?null:v>=3?{thinkingLevel:"LOW"}:v===2.5?{thinkingBudget:0}:null;
-  const send=th=>gFetch("models/"+m+":generateContent",key,signal,{contents:[{role:"user",parts}],generationConfig:{responseMimeType:"application/json",...(th?{thinkingConfig:th}:{})}});
+  const v=parseFloat(m.slice(7)), hel=/helium/.test(m), think=(AIC.plain||{})[m]?null:deep?(hel||v>=3?{thinkingLevel:"HIGH"}:null):m.endsWith("-lite")?null:hel?{thinkingLevel:"MINIMAL"}:v>=3?{thinkingLevel:"LOW"}:v===2.5?{thinkingBudget:0}:null;
+  const send=th=>gFetch("models/"+m+":generateContent",key,signal,{contents:[{role:"user",parts}],generationConfig:{responseMimeType:"application/json",...(th?{thinkingConfig:th}:{})}},deep?240000:90000);
   try{
     try{ return await send(think); }
     catch(e){ if(!think || e.code!=="api_400") throw e; const d=await send(null); (AIC.plain=AIC.plain||{})[m]=1; return d; }   // this model doesn't take the setting
   }catch(e){ const w={rate_limited:6e5,busy:12e4,no_model:864e5}[e.code]; if(w){ (AIC.cool=AIC.cool||{})[m]=Date.now()+w; aicSave(); } throw e; }
 }
-// Try models in order. A failure moves on at once; after `hedge` ms of silence the next one is asked too and the first answer wins
+// Try models in order. A failure moves on at once; after every `hedge` ms of silence the next one is asked too, up to three at once, and the first answer wins
 function firstAnswer(list,ask,hedge,signal){
   return new Promise((ok,no)=>{
     let i=0, live=0, over=false, last={code:"no_model"}, tm=0; const ctls=[];
@@ -1580,7 +1590,7 @@ function firstAnswer(list,ask,hedge,signal){
       ask(m,c.signal).then(d=>end(()=>ok({m,d})),e=>{ live--; if(over) return; last=e; if(["rate_limited","no_model","busy"].includes(e&&e.code)) next(); else end(()=>no(e)); });
     };
     if(signal){ if(signal.aborted){ stop(); return; } signal.addEventListener("abort",stop); }
-    next(); if(hedge) tm=setTimeout(next,hedge);
+    next(); let n=0; const more=()=>{ if(over) return; if(live<3) next(); if(++n<3) tm=setTimeout(more,hedge); }; if(hedge) tm=setTimeout(more,hedge);
   });
 }
 async function getSample(){
@@ -1589,7 +1599,7 @@ async function getSample(){
 }
 function keyCard(){
   const k=getKey();
-  return `<div class="card" id="keyCard"><h2>✨ ${L("AI key","مفتاح الـ AI")}</h2><p class="muted" style="margin:6px 0 12px">${k?L("Gemini key saved on this phone","مفتاح Gemini محفوظ على الموبايل ده")+" (…"+esc(k.slice(-4))+")"+(AIC.ms?"<br>⚡ "+L("Last answer took","آخر رد أخد")+" "+num((AIC.ms/1000).toFixed(1))+" "+L("seconds","ثانية")+"<br><bdi>"+esc(AIC.m)+"</bdi>":"")+(AIC.live?"<br>🎙️ "+(AIC.live.ok?L("Writing while you speak works","الكتابة وإنت بتتكلم شغالة"):L("Writing while you speak isn't available","الكتابة وإنت بتتكلم مش متاحة")+"<br><bdi>"+esc(AIC.live.why)+"</bdi>"):""):L("Add a free Gemini key to turn on the coach, food and money AI, and accurate voice typing.","ضيف مفتاح Gemini مجاني عشان تشغّل المدرب وتحليل الأكل والفلوس والكتابة بالصوت.")}</p>
+  return `<div class="card" id="keyCard"><h2>✨ ${L("AI key","مفتاح الـ AI")}</h2><p class="muted" style="margin:6px 0 12px">${k?L("Gemini key saved on this phone","مفتاح Gemini محفوظ على الموبايل ده")+" (…"+esc(k.slice(-4))+")"+((AIC.log||[]).length?"<br>⚡ "+L("Last answers","آخر الردود")+":"+AIC.log.map(x=>"<br>"+({text:L("Text","كتابة"),voice:L("Voice","صوت"),photo:L("Photo","صورة"),deep:L("Plan or coach","خطة أو مدرب")}[x.job]||"")+": "+num((x.ms/1000).toFixed(1))+" "+L("seconds","ثانية")+" <bdi>"+esc(String(x.m).replace("gemini-",""))+(x.why?" ("+esc(x.why)+")":"")+"</bdi>").join(""):"")+(AIC.live?"<br>🎙️ "+(AIC.live.ok?L("Writing while you speak works","الكتابة وإنت بتتكلم شغالة"):L("Writing while you speak isn't available","الكتابة وإنت بتتكلم مش متاحة")+"<br><bdi>"+esc(AIC.live.why)+"</bdi>"):""):L("Add a free Gemini key to turn on the coach, food and money AI, and accurate voice typing.","ضيف مفتاح Gemini مجاني عشان تشغّل المدرب وتحليل الأكل والفلوس والكتابة بالصوت.")}</p>
     <button class="btn ${k?"ghost":""}" data-act="keyOpen">${k?t("edit"):L("Add key","ضيف المفتاح")}</button></div>`;
 }
 function openKey(){
@@ -1790,7 +1800,7 @@ ${cat}
 Reply with ONLY one JSON object: {"name":"routine name","notes":"...","exercises":[${ITEM_SHAPE}]}`;
   r.busy=true; r.err=""; r.ctl=new AbortController(); renderRoutineSheet();
   try{
-    const res=await sample.json(prompt,{signal:r.ctl.signal,cache:false});
+    const res=await sample.json(prompt,{signal:r.ctl.signal,cache:false,deep:true});
     const items=(res&&Array.isArray(res.exercises)?res.exercises:[]).map(normItem).filter(Boolean).slice(0,10);
     if(!items.length) throw {code:"empty_plan"};
     if(RT_EDIT!==r) return;   // sheet was closed meanwhile
@@ -2831,7 +2841,7 @@ async function foodFeedback(){
   try{
     const sample=await getSample(); if(!sample) FB.err=aiNoneMsg();
     else{
-      const r=await sample.json(`You are a supportive nutrition coach. Review this day's food log, which may be incomplete. Targets: ${tg.kcal} kcal, ${tg.protein} g protein. Goal: ${(S.profile&&S.profile.goal)||"not set"}.${S.profile&&S.profile.health==="y"?" The user flagged a health condition: advise checking with a doctor and give no diet restrictions.":""} Food: ${items.map(x=>`${String(x.name).slice(0,60)} (${x.kcal} kcal, ${x.p} g protein)`).join("; ")}. In under 80 words say one thing done well and up to two practical improvements using cheap halal Egyptian foods. Never shame, and never suggest skipping meals, fasting or compensating. Write in ${S.lang==="ar"?"Egyptian Arabic":"English"}. Reply ONLY JSON: {"feedback":""}`,{cache:false});
+      const r=await sample.json(`You are a supportive nutrition coach. Review this day's food log, which may be incomplete. Targets: ${tg.kcal} kcal, ${tg.protein} g protein. Goal: ${(S.profile&&S.profile.goal)||"not set"}.${S.profile&&S.profile.health==="y"?" The user flagged a health condition: advise checking with a doctor and give no diet restrictions.":""} Food: ${items.map(x=>`${String(x.name).slice(0,60)} (${x.kcal} kcal, ${x.p} g protein)`).join("; ")}. In under 80 words say one thing done well and up to two practical improvements using cheap halal Egyptian foods. Never shame, and never suggest skipping meals, fasting or compensating. Write in ${S.lang==="ar"?"Egyptian Arabic":"English"}. Reply ONLY JSON: {"feedback":""}`,{deep:true,cache:false});
       FB.text=String(r&&r.feedback||"").slice(0,800); if(!FB.text) FB.err=t("nothingFound");
     }
   }catch(e){ FB.err=aiErrMsg(e); }
@@ -3472,7 +3482,7 @@ function saiCard(){
       <span class="btn ghost filebtn" style="flex:1">📎 ${L("Photo or file","صورة أو ملف")}<input type="file" multiple accept="image/*,.pdf,.docx,.xlsx,.pptx,.txt,.csv" data-safile ${dis} aria-label="${L("Photo or file","صورة أو ملف")}"></span></div>
     <div style="margin-top:8px">${a.files.map((f,i)=>`<div class="fitem">${f.thumb?`<img src="${f.thumb}" alt="" class="thumb">`:"📄"}<span class="nb"><b dir="auto">${esc(f.name)}</b></span>${a.busy?"":`<button class="xbtn" data-act="saiX" data-i="${i}" aria-label="${t("remove")}: ${esc(f.name)}">${SVG_X}</button>`}</div>`).join("")}</div>
     ${a.err?`<div class="err-txt" role="alert" style="margin-top:8px">${esc(a.err)}</div>`:""}
-    ${a.busy?`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><span class="muted pulse" style="flex:1">📚 ${L("Reading your timetable… a big one can take a minute.","بقرا الجدول… لو كبير ممكن ياخد دقيقة.")}</span><button class="btn ghost" data-act="saiStop">${t("stop")}</button></div>`
+    ${a.busy?`<div class="row" style="margin-top:10px;flex-wrap:nowrap"><span class="muted pulse" style="flex:1">📚 ${L("Reading your timetable… a big one can take a minute or two.","بقرا الجدول… لو كبير ممكن ياخد دقيقة أو اتنين.")}</span><button class="btn ghost" data-act="saiStop">${t("stop")}</button></div>`
       :`<button class="btn wide" style="margin-top:10px" data-act="saiRun">✨ ${L("Organise it","نظّمه")}</button>`}</div>`;
 }
 function saiPreview(){
