@@ -2955,6 +2955,7 @@ const NFONT=[["rt-ruqaa","Ruqaa","رقعة","رقعة"],["rt-naskh","Naskh","ن�
 const NHL=[["rgba(255, 208, 0, 0.4)","Yellow","أصفر"],["rgba(60, 200, 120, 0.4)","Green","أخضر"],["rgba(70, 150, 255, 0.4)","Blue","أزرق"],["rgba(255, 100, 160, 0.4)","Pink","وردي"],["rgba(255, 140, 50, 0.4)","Orange","برتقالي"]];
 const NCOL=[["rgb(229, 72, 77)","Red","أحمر"],["rgb(217, 119, 6)","Orange","برتقالي"],["rgb(24, 154, 91)","Green","أخضر"],["rgb(59, 130, 246)","Blue","أزرق"],["rgb(150, 100, 240)","Purple","بنفسجي"]];
 let SETBACK="today";
+const VERSION="1.2", VERSION_DAY="2026-12-29";      // raise both with every release, and the number in sw.js too
 RENDER.settings=()=>{
   const sy=SYNC, syncLine = sy.state==="on" ? `☁️ ${t("syncOn")}${sy.last?" · "+t("lastSync")+" "+fmtTime(sy.last):""}`
     : sy.state==="checking" ? `⏳ ${t("syncChecking")}` : `📱 ${t("syncLocal")}${sy.why?" — "+t(sy.why):""}`;
@@ -2984,7 +2985,8 @@ RENDER.settings=()=>{
     <p class="muted" style="font-size:12px;margin-top:8px">${t("lastExportLbl")}: ${S.lastExport?fmtDate(new Date(S.lastExport)):t("never")}</p>
     <details style="margin-top:12px"><summary style="min-height:44px;display:flex;align-items:center;font-weight:600;cursor:pointer">📲 ${t("homeTip")}</summary>
       <p class="muted" style="font-size:13px;line-height:1.6">${t("homeTipTxt")}</p></details>
-  </div>`;
+  </div>
+  <p class="muted" id="appVer" style="text-align:center;font-size:13px;margin:18px 0 6px">Routine App<br>${L("Version","فيرجن")} <bdi>${VERSION}</bdi> – ${fmtDate(parseYmd(VERSION_DAY))}</p>`;
 };
 function swRow(act,on,title,sub){ return `<div class="row" style="flex-wrap:nowrap"><span style="flex:1;min-width:0"><b style="font-size:14px">${title}</b>${sub?`<br><small class="muted" style="font-size:12px">${sub}</small>`:""}</span><button class="sw" role="switch" data-act="${act}" aria-checked="${!!on}" aria-label="${title}"><i></i></button></div>`; }
 function goTo(k){ DETAIL=null; TAB=k; if(TABS.includes(k)){ S.tab=k; saveLocal(); } ANIM=true; render(); window.scrollTo({top:0}); }
