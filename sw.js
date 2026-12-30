@@ -1,5 +1,5 @@
 // Offline support: newest version when online, saved copy when offline or slow.
-const C="routine-app-1.4", FILES=["./","cloud.js","inter.woff2","vazirmatn.woff2","manifest.webmanifest","icon-192.png","icon-512.png"], MORE=["lang.js","cyr-inter.woff2"];
+const C="routine-app-1.5", FILES=["./","cloud.js","inter.woff2","vazirmatn.woff2","manifest.webmanifest","icon-192.png","icon-512.png"], MORE=["lang.js","cyr-inter.woff2"];
 self.addEventListener("install",e=>e.waitUntil(caches.open(C).then(c=>Promise.all([c.addAll(FILES),...MORE.map(x=>c.add(x).catch(()=>{}))])).then(()=>self.skipWaiting())));
 self.addEventListener("activate",e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith("routine-app-")&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim())));
 self.addEventListener("fetch",e=>{
